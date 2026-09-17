@@ -346,16 +346,14 @@ Not sourced yet — no covariate data exists in the repo at this point.
 
 `02_data_summary.R` characterises each country's burden, seasonal shape and land area, and assigns the **provisional** scenario strata the Stage 1 hindcast will be sliced on (the remaining axis, lead time, is intrinsic to the forecast).
 
-Seasonal shape is read from the mean seasonal profile (`DENV_average_season.csv`): `seasonal_concentration` is the Herfindahl index of the mean monthly proportions — `r round(1/12, 3)` for a flat year, rising toward 1 as a single month dominates. Land area is computed from the country outline geometry (`base_map.gpkg`), equal-area projected.
+Seasonal shape is read from the mean seasonal profile (`DENV_average_season.csv`): `seasonal_concentration` is the Herfindahl index of the mean monthly proportions — `r round(1/12, 3)` for a flat year, rising toward 1 as a single month dominates — kept as a descriptive stat only, not used for the stratum split below. Land area is computed from the country outline geometry (`base_map.gpkg`), equal-area projected.
 
 ::: {.callout-important appearance="simple"}
 **Provisional cut-points — to confirm with the team.**
 
-- **seasonality_signal**: tertiles of `seasonal_concentration` across the `r if (!is.null(summary_country)) nrow(summary_country) else 96` countries → weak / moderate / strong.
+- **seasonality_signal**: Kishen Joshi's seasonality clusters (`3k_cluster_assignments.csv`, superseded the tertile split 17-09-2026) — each country's most common cluster across its seasons (ties broken by the most recent season). Nominal labels (Cluster1/2/3), not an ordered weak→strong scale. `r if (!is.null(strata_country)) sum(is.na(strata_country$seasonality_signal)) else 0` countries absent from the cluster file are `NA`.
 - **endemicity**: *endemic* only if mean monthly cases ≥ `r endemic_min_mean_cases`, complete seasons ≥ `r endemic_min_seasons`, and zero-month fraction \< `r endemic_max_zero_fraction`; otherwise *emerging*.
 - **size_class**: land area `cut()` on fixed km² breaks — `r if (exists("size_labels")) paste(size_labels, collapse = " / ") else "very_small / small / medium / large / continental"`. Change the breaks or the class count in `00_config.R`.
-
-Alternative under consideration for seasonality: adopt Kishen Joshi's seasonality clusters in place of the tertile split (ask him for the file).
 :::
 
 ```{r}
@@ -378,17 +376,17 @@ strata_crosstab <- function(df, row_var, col_var) {
 
 ```{r}
 #| label: fig-region-seasonality
-#| fig-cap: "Countries per region, split by seasonality signal (weak -> strong)."
+#| fig-cap: "Countries per region, split by seasonality cluster (nominal - not ordered)."
 #| fig-height: 3.6
 
 if (!is.null(summary_country)) {
+  # Nominal cluster labels, not an ordered weak->strong scale - a qualitative
+  # palette, not the sequential one the tertile split used.
   summary_country %>%
-    mutate(seasonality_signal = factor(seasonality_signal,
-      levels = c("weak", "moderate", "strong"))) %>%
     count(region, seasonality_signal, .drop = FALSE) %>%
     ggplot(aes(n, reorder(region, n, sum), fill = seasonality_signal)) +
     geom_col() +
-    scale_fill_brewer(palette = "YlOrRd", direction = 1) +
+    scale_fill_brewer(palette = "Set2", na.value = "grey70") +
     labs(x = "Countries", y = NULL, fill = NULL) +
     theme(legend.position = "top")
 }
@@ -429,15 +427,15 @@ if (!is.null(summary_country)) {
 
 ```{r}
 #| label: tbl-strata-crosstab
-#| tbl-cap: "Countries by provisional stratum: seasonality signal x endemicity."
+#| tbl-cap: "Countries by provisional stratum: seasonality cluster x endemicity."
 
 if (is.null(summary_country)) {
   pending("Scripts/forecasting/02_data_summary.R")
 } else {
-  summary_country %>%
-    mutate(seasonality_signal = factor(seasonality_signal,
-      levels = c("weak", "moderate", "strong"))) %>%
-    strata_crosstab(seasonality_signal, endemicity) %>%
+  # Nominal cluster labels (no fixed weak/moderate/strong levels to impose);
+  # NA (countries absent from the cluster file) is a genuine group, not an
+  # artifact to drop.
+  strata_crosstab(summary_country, seasonality_signal, endemicity) %>%
     knitr::kable()
 }
 ```

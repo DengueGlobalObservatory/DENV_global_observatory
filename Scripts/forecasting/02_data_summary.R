@@ -22,26 +22,29 @@
 #' equal-area projected (World Mollweide, ESRI:54009) before `sf::st_area()`.
 #'
 #' **Provisional strata (thresholds in 00_config.R, flagged `strata_provisional`):**
-#'   - seasonality_signal : weak / moderate / strong, by tertiles of
-#'                          seasonal_concentration across the 96 countries
+#'   - seasonality_signal : Kishen Joshi's cluster (`seasonality_cluster_ref`) -
+#'                          each country's most common cluster across seasons.
+#'                          Nominal (Cluster1/2/3), not ordered.
 #'   - endemicity         : endemic if mean monthly cases, complete seasons and
 #'                          zero-month fraction all clear their cut-points;
 #'                          otherwise emerging
 #'   - size_class         : land-area class, `cut()` on `size_breaks` /
 #'                          `size_labels` (00_config.R) - edit the breaks or the
 #'                          class count there.
-#'   NOTE: an alternative to the seasonality tertile split is to adopt the
-#'   seasonality clusters from Joshi et al. - ask Kishen for the file.
 #'
 #' Input : Output/forecasting/training_data/training_panel_<snapshot_date>.csv
 #'         Output/<snapshot_date>/DENV_average_season.csv
 #'         Assets/Stable/OD_maps/base_map.gpkg  (country_geo_ref)
+#'         Output/forecasting/data_summary/3k_cluster_assignments.csv (seasonality_cluster_ref)
 #' Output: Output/forecasting/data_summary/{summary_country,summary_region,strata_country}.csv
 #'
 #' Timeline:
 #' ========
 #' 02-09-2026: Created. Stage 0 scaffold.
 #' 10-09-2026: Added the country-size (land area, km^2) sensitivity stratum.
+#' 17-09-2026: seasonality_signal now comes from Kishen's clusters, not a
+#'   tertile split of seasonal_concentration (kept as a descriptive stat only).
+#'   Countries missing from the cluster file get seasonality_signal = NA.
 
 suppressPackageStartupMessages({
   library(dplyr)
@@ -71,6 +74,14 @@ for (f in c(panel_path, seasonal_profile, country_geo_ref)) {
       "i" = "Run {.path Scripts/forecasting/01_prepare_training_data.R} first."
     ))
   }
+}
+#---check: the seasonality cluster file exists (an external drop, not produced
+# by this pipeline, so checked separately from the inputs above)
+if (!file.exists(seasonality_cluster_ref)) {
+  cli::cli_abort(c(
+    "Seasonality cluster file not found: {.path {seasonality_cluster_ref}}.",
+    "i" = "Set {.code seasonality_cluster_ref} in 00_config.R."
+  ))
 }
 
 out_dir <- file.path(forecast_out, "data_summary")
@@ -152,6 +163,31 @@ if (nrow(bad_prop) > 0) {
 }
 seasonality <- seasonality %>% dplyr::select(-prop_sum)
 
+# ---- Seasonality cluster (per country, mode across seasons) --------------
+# RNE_iso_code is non-NA on sub-national rows (Brazil mesoregions, Vietnamese/
+# Thai provinces, ...) - drop those, keep country-level only.
+cluster_raw <- read_csv(seasonality_cluster_ref, show_col_types = FALSE) %>%
+  dplyr::filter(is.na(RNE_iso_code)) %>%
+  dplyr::mutate(iso3 = str_to_upper(iso3))
+
+# Most common cluster per country; ties broken by the most recent season.
+seasonality_cluster <- cluster_raw %>%
+  dplyr::count(iso3, cluster, name = "n_seasons_in_cluster") %>%
+  dplyr::left_join(
+    cluster_raw %>%
+      dplyr::group_by(iso3) %>%
+      dplyr::filter(season == max(season)) %>%
+      dplyr::ungroup() %>%
+      dplyr::select(iso3, latest_cluster = cluster),
+    by = "iso3"
+  ) %>%
+  dplyr::group_by(iso3) %>%
+  dplyr::filter(n_seasons_in_cluster == max(n_seasons_in_cluster)) %>%
+  dplyr::arrange(dplyr::desc(cluster == latest_cluster), .by_group = TRUE) %>%
+  dplyr::slice(1) %>%
+  dplyr::ungroup() %>%
+  dplyr::transmute(iso3, seasonality_signal = cluster)
+
 # ---- Land area (per country) ---------------------------------
 # One area per iso3 from the country outline geometry, equal-area projected
 # (World Mollweide) so st_area() is metric. Polygons for the smallest island
@@ -176,18 +212,22 @@ summary_country <- coverage %>%
   dplyr::left_join(n_gap, by = "iso3") %>%
   dplyr::left_join(magnitude, by = "iso3") %>%
   dplyr::left_join(seasonality, by = "iso3") %>%
+  dplyr::left_join(seasonality_cluster, by = "iso3") %>%
   dplyr::left_join(country_area, by = "iso3") %>%
   dplyr::mutate(
     n_complete_seasons = tidyr::replace_na(n_complete_seasons, 0L),
     n_gap_months       = tidyr::replace_na(n_gap_months, 0L)
   )
 
+#---log: which countries got no cluster match, if any
+missing_cluster <- summary_country %>% dplyr::filter(is.na(seasonality_signal)) %>% dplyr::pull(iso3)
+if (length(missing_cluster) > 0) {
+  cli::cli_warn("No seasonality cluster for: {.val {missing_cluster}} - seasonality_signal will be NA.")
+}
+
 # ---- Provisional scenario strata --------------------------
 summary_country <- summary_country %>%
   dplyr::mutate(
-    seasonality_signal = c("weak", "moderate", "strong")[
-      dplyr::ntile(seasonal_concentration, 3)
-    ],
     endemicity = dplyr::if_else(
       mean_monthly_cases  >= endemic_min_mean_cases &
         n_complete_seasons >= endemic_min_seasons &
@@ -202,10 +242,6 @@ summary_country <- summary_country %>%
   ) %>%
   dplyr::arrange(region, dplyr::desc(mean_monthly_cases))
 
-signal_cuts <- stats::quantile(
-  summary_country$seasonal_concentration, c(1 / 3, 2 / 3), na.rm = TRUE
-)
-
 # ---- Region summary ---------------------------------------
 # size_class counts per region, driven entirely by size_labels (add/remove a
 # class in 00_config.R and this follows with no edit here).
@@ -216,6 +252,14 @@ region_size_counts <- summary_country %>%
     values_fill = 0L, names_prefix = "n_size_"
   )
 
+# seasonality_signal counts per region - whatever cluster labels are present.
+region_signal_counts <- summary_country %>%
+  dplyr::count(region, seasonality_signal) %>%
+  tidyr::pivot_wider(
+    names_from = seasonality_signal, values_from = n,
+    values_fill = 0L, names_prefix = "n_signal_"
+  )
+
 summary_region <- summary_country %>%
   dplyr::group_by(region) %>%
   dplyr::summarise(
@@ -224,15 +268,13 @@ summary_region <- summary_country %>%
     median_country_mean  = median(mean_monthly_cases),
     n_endemic            = sum(endemicity == "endemic"),
     n_emerging           = sum(endemicity == "emerging"),
-    n_signal_strong      = sum(seasonality_signal == "strong"),
-    n_signal_moderate    = sum(seasonality_signal == "moderate"),
-    n_signal_weak        = sum(seasonality_signal == "weak"),
     seasons_min          = min(n_complete_seasons),
     seasons_median       = median(n_complete_seasons),
     seasons_max          = max(n_complete_seasons),
     .groups              = "drop"
   ) %>%
   dplyr::left_join(region_size_counts, by = "region") %>%
+  dplyr::left_join(region_signal_counts, by = "region") %>%
   dplyr::arrange(dplyr::desc(total_cases))
 
 # ---- Strata key (focused join table for scoring) ---------
@@ -256,8 +298,11 @@ cli::cli_inform(c(
   "*" = "{.path {file.path(out_dir, 'strata_country.csv')}}"
 ))
 
-cli::cli_h3("seasonal_concentration tertile cut-points (provisional)")
-cli::cli_inform("weak < {round(signal_cuts[1], 3)} <= moderate < {round(signal_cuts[2], 3)} <= strong")
+cli::cli_h3("seasonality_signal cluster sizes (Kishen Joshi's seasonality clusters)")
+summary_country %>%
+  dplyr::count(seasonality_signal, name = "n_countries") %>%
+  as.data.frame() %>%
+  print(row.names = FALSE)
 
 cli::cli_h3("land-area class break-points (km^2)")
 cli::cli_inform(paste(size_labels, "<", format(size_breaks[-1], big.mark = ",", scientific = FALSE), collapse = " | "))

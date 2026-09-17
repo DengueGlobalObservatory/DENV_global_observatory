@@ -18,6 +18,9 @@
 #' 02-09-2026: Created. Stage 0 scaffold.
 #' 10-09-2026: Added country geometry ref + country-size scenario strata
 #'   (size_breaks / size_labels) for the area sensitivity split.
+#' 17-09-2026: seasonality_signal switched from a tertile split of
+#'   seasonal_concentration to Kishen Joshi's seasonality clusters
+#'   (seasonality_cluster_ref) - see 02_data_summary.R.
 
 # ---- Pinned training snapshot ----------------------------------------------
 # The forecast layer trains and backtests against a frozen pipeline run, not a
@@ -50,6 +53,7 @@ forecast_out <- "Output/forecasting"
 
 # ---- Forecast evaluation dimensions --------------------------------------
 # Adjust these freely — they define the whole Stage 1 backtest grid.
+
 forecast_horizons <- 1:6                       # months ahead of each origin
 
 roll_windows <- c(                             # training-window lengths, in months
@@ -65,10 +69,7 @@ origin_start <- as.Date("2016-01-01")          # earliest rolling-origin month
 
 # ---- Model output quantile schema ------------------------------------------
 # Single source of truth for the five predictive quantiles every model targets
-# (matches forecast_output_cols in models/utils/forecast_helpers.R: q25/q75 are
-# the 50% interval, q05/q95 the 90% interval, q50 the median/.pred). Every
-# model file sources this rather than keeping its own copy, so the schema can't
-# drift between models.
+
 interval_probs <- c(q05 = 0.05, q25 = 0.25, q50 = 0.50, q75 = 0.75, q95 = 0.95)
 
 # ---- Model object saving -------------------------------------------------
@@ -87,29 +88,33 @@ region_levels <- c(
 )
 
 # ---- Provisional scenario strata --------------------------------------
-# PROVISIONAL cut-points — flagged in every table these produce, and to be
+
+
+##----Endemicity----
 # confirmed with the team once the country summary (02) has been reviewed.
 
 endemic_min_mean_cases    <- 50     # mean monthly cases at/above => "endemic" candidate
 endemic_min_seasons       <- 8      # complete seasons at/above   => "endemic" candidate
 endemic_max_zero_fraction <- 0.10   # fraction of zero-case months below => "endemic" candidate
 
-# seasonality_signal (strong / moderate / weak) is assigned by tertiles of the
-# seasonal-concentration index in 02_data_summary.R — no fixed constant.
-# note: could instead use Kishen's seasonality clusters — ask him for the file.
+##----Seasonality----
+# seasonality_signal is Kishen Joshi's seasonality-cluster assignment (k=3,
+# "3k")
+seasonality_cluster_ref <- "Output/forecasting/data_summary/3k_cluster_assignments.csv"
 
-# ---- Country-size scenario stratum ----------------------------------
+## ----Country-size----
 # Stratify forecast skill by country land area (OB, 2026-09-08 meeting): a
 # continental country averages over far more environmental heterogeneity than a
 # city-state.
 #
+# adjust the break-points AND/OR the number of classes by editing these two vectors 
+#
 # size_class is assigned in 02_data_summary.R as
 #   cut(country_area_km2, breaks = size_breaks, labels = size_labels, right = FALSE)
-# so the split is changed entirely from here — adjust the break-points AND/OR the
-# number of classes by editing these two vectors (length(size_breaks) must stay
-# length(size_labels) + 1). PROVISIONAL — Katie's call on cuts and class count.
+
 size_breaks <- c(0, 25e3, 100e3, 1e6, 5e6, Inf)   # km^2 boundaries
 size_labels <- c("very_small", "small", "medium", "large", "continental")
+
 #   very_small  <   25,000 km^2   (island / city states)
 #   small        25,000 - 100,000
 #   medium      100,000 - 1,000,000
