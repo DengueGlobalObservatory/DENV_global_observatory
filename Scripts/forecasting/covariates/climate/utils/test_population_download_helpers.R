@@ -5,20 +5,19 @@
 #'
 #' Overview:
 #' ========
-#' Tests for population_download_helpers.R. Covers resolve_gpw_year()'s
-#' nearest-year mapping exhaustively (every calendar year from 1998 to 2030,
-#' checked against Katie's own stated examples: 2003-2007 -> 2005,
-#' 2008-2012 -> 2010, everything from 2018 onward -> 2020) and
-#' download_gpw_population()'s input validation. Does not test an actual
-#' download - geodata::population()'s own network call isn't mocked here;
-#' see the plan's Stage 5 verification note for the real-download check.
+#' Tests for population_download_helpers.R: resolve_wp_year() nearest-year
+#' mapping (every year 1998-2035), wp_paths() URL/path construction,
+#' aggregate_population() preserving totals, and download_wp_population()
+#' reusing a cached file. No test hits the network; the real download check is
+#' recorded in the plan's Stage 5 verification note.
 #'
 #' Run from the repo root:
 #'   Rscript -e 'testthat::test_file("Scripts/forecasting/covariates/climate/utils/test_population_download_helpers.R")'
 #'
 #' Timeline:
 #' ========
-#' 29-09-2026: Created alongside population_download_helpers.R.
+#' 29-09-2026: Created alongside population_download_helpers.R (GPWv4 version).
+#' 29-09-2026: Rewritten for WorldPop.
 
 suppressPackageStartupMessages({
   library(testthat)
@@ -28,45 +27,45 @@ withr::local_dir(rprojroot::find_root(rprojroot::has_file("renv.lock")))
 
 source("Scripts/forecasting/covariates/climate/utils/population_download_helpers.R")
 
-test_that("resolve_gpw_year matches Katie's stated examples exactly", {
-  expect_true(all(resolve_gpw_year(2003:2007) == 2005))
-  expect_true(all(resolve_gpw_year(2008:2012) == 2010))
-  expect_true(all(resolve_gpw_year(2018:2026) == 2020))
+test_that("resolve_wp_year maps the agreed examples", {
+  expect_true(all(resolve_wp_year(1998:2015) == 2015))
+  expect_equal(resolve_wp_year(c(2016, 2017, 2018, 2019, 2020, 2021)), c(2015, 2018, 2018, 2018, 2021, 2021))
+  expect_equal(resolve_wp_year(c(2022, 2023, 2024, 2025, 2026, 2030)), c(2021, 2024, 2024, 2024, 2024, 2024))
 })
 
-test_that("resolve_gpw_year clamps every year from 2018 onward to 2020, indefinitely", {
-  expect_true(all(resolve_gpw_year(c(2018, 2020, 2026, 2050, 2100)) == 2020))
+test_that("resolve_wp_year always returns a downloaded year", {
+  expect_true(all(resolve_wp_year(1998:2035) %in% wp_years))
 })
 
-test_that("resolve_gpw_year rounds every year in 1998-2030 to a valid gpw_years value", {
-  years <- 1998:2030
-  mapped <- resolve_gpw_year(years)
-
-  expect_true(all(mapped %in% gpw_years))
-  expect_length(mapped, length(years))
+test_that("resolve_wp_year rejects non-numeric input", {
+  expect_error(resolve_wp_year("2020"), "numeric")
 })
 
-test_that("resolve_gpw_year has no ties at any integer year (bins are unambiguous)", {
-  # For every integer year, exactly one gpw_years value should be strictly
-  # closest - i.e. rounding is well defined, not an artifact of which.min()
-  # picking the first of several equally-close candidates.
-  for (y in 1998:2030) {
-    dists <- sort(abs(y - gpw_years))
-    expect_false(dists[1] == dists[2], info = paste("year", y))
-  }
+test_that("wp_paths builds the WorldPop URL and cache paths", {
+  p <- wp_paths(2021, "cache")
+
+  expect_equal(
+    p$url,
+    paste0(wp_base_url, "/2021/0_Mosaicked/v1/1km_ua/constrained/global_pop_2021_CN_1km_R2025A_UA_v1.tif")
+  )
+  expect_equal(p$agg_path, file.path("cache", "worldpop_pop_2021_0p1deg.tif"))
+  expect_error(wp_paths(2020, "cache"), "one of")
 })
 
-test_that("resolve_gpw_year is symmetric around each milestone year", {
-  for (mid in gpw_years) {
-    expect_equal(resolve_gpw_year(mid - 2), resolve_gpw_year(mid + 2))
-  }
+test_that("aggregate_population sums counts and preserves the total", {
+  r <- terra::rast(nrows = 24, ncols = 48, vals = rep(1:4, length.out = 24 * 48))
+  a <- aggregate_population(r, fact = 12)
+
+  expect_equal(dim(a)[1:2], c(2, 4))
+  expect_equal(terra::global(a, "sum")[[1]], terra::global(r, "sum")[[1]])
 })
 
-test_that("resolve_gpw_year rejects non-numeric input", {
-  expect_error(resolve_gpw_year("2020"), "numeric")
-})
+test_that("download_wp_population returns a cached file without any network call", {
+  d <- withr::local_tempdir()
+  p <- wp_paths(2015, d)
+  terra::writeRaster(terra::rast(nrows = 2, ncols = 2, vals = 1:4), p$agg_path)
 
-test_that("download_gpw_population rejects a year outside gpw_years", {
-  expect_error(download_gpw_population(2021, path = withr::local_tempdir()), "one of")
-  expect_error(download_gpw_population(2019, path = withr::local_tempdir()), "one of")
+  r <- download_wp_population(2015, d)
+  expect_equal(names(r), "population_count")
+  expect_equal(sum(terra::values(r)), 10)
 })

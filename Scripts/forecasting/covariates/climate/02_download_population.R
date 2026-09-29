@@ -7,33 +7,31 @@
 #'
 #' Overview:
 #' ========
-#' Stage 5: downloads the population raster(s) needed to population-weight the
-#' climate covariates, via `geodata::population()` (functions in
-#' utils/population_download_helpers.R). Source is GPWv4, not WorldPop -
-#' see that file's header for why, and the plan's Context section for the
-#' 2026-09-29 scope change and Katie's sign-off on the year-mapping tradeoff.
+#' Stage 5: downloads the population rasters needed to population-weight the
+#' climate covariates: WorldPop R2025A constrained 1km counts, every third year
+#' (2015/2018/2021/2024), each summed up to 0.1 degrees and cached (functions in
+#' utils/population_download_helpers.R - see that file's header for why
+#' WorldPop, and for the year strategy).
 #'
-#' GPWv4 only has five years (2000/2005/2010/2015/2020); every calendar year
-#' in the requested range is mapped to the nearest of those
-#' (`resolve_gpw_year()`), so only the *distinct* mapped years actually get
-#' downloaded - for the pipeline's usual 15-year window this is typically
-#' just 2010, 2015 and 2020. Each is a global raster, not per-country, same
-#' as the ERA5-Land grids; `03_zonal_aggregate.R` extracts every country's
-#' value from whichever year applies to a given climate-month.
+#' Every calendar year in the requested range is mapped to the nearest
+#' downloaded year (`resolve_wp_year()`); only the *distinct* mapped years are
+#' downloaded. Each is a global raster, not per-country, same as the ERA5-Land
+#' grids; `03_zonal_aggregate.R` extracts every country's value from whichever
+#' year applies to a given climate-month. Values are persons per cell, so they
+#' can be used as weights directly (no area conversion needed).
 #'
-#' No checkpoint file (unlike 01_download_era5land.R): GPWv4's years are fixed
-#' and never grow, and `geodata::population()` already skips a year already
-#' cached in `out_dir`.
+#' No checkpoint file: an aggregated year already in `out_dir` is skipped.
 #'
 #' Input : pages/country/country-config.csv (enabled-country count for the log
 #'         line only - requests aren't shaped per country)
-#' Output: Output/forecasting/covariates/climate/population/*.tif (cache, not
-#'         git-tracked)
+#' Output: Output/forecasting/covariates/climate/population/worldpop_pop_<year>_0p1deg.tif
+#'         (cache, not git-tracked)
 #'
 #' Timeline:
 #' ========
 #' 29-09-2026: Created. Stage 5 of
 #'   planning/2026_forecast_evaluation/04_Climate_Covariate_Pipeline_Plan.md.
+#' 29-09-2026: Rewritten for WorldPop (was GPWv4).
 
 suppressPackageStartupMessages({
   library(dplyr)
@@ -66,28 +64,28 @@ n_enabled_countries <- readr::read_csv(country_config_path, show_col_types = FAL
 date_end <- lubridate::floor_date(Sys.Date(), "month") - 1
 date_start <- lubridate::floor_date(Sys.Date() - lubridate::years(default_backfill_years), "year")
 calendar_years <- lubridate::year(date_start):lubridate::year(date_end)
-years_needed <- sort(unique(resolve_gpw_year(calendar_years)))
+years_needed <- sort(unique(resolve_wp_year(calendar_years)))
 
 # ---- log ----
 cli::cli_h2("Population download")
 cli::cli_inform(c(
-  "*" = "{length(calendar_years)} calendar year(s) in range map to {length(years_needed)} GPWv4 year(s): {.val {years_needed}}",
+  "*" = "{length(calendar_years)} calendar year(s) in range map to {length(years_needed)} WorldPop year(s): {.val {years_needed}}",
   "*" = "{n_enabled_countries} enabled countries in {.path {country_config_path}} (rasters are global-extent, not per-country)"
 ))
 
 n_ok <- 0L
 n_fail <- 0L
 
-for (gpw_year in years_needed) {
+for (wp_year in years_needed) {
   result <- tryCatch(
-    download_gpw_population(gpw_year, path = out_dir),
+    download_wp_population(wp_year, path = out_dir),
     error = function(e) e
   )
 
   # ---- check ----
   if (inherits(result, "error")) {
     cli::cli_warn(c(
-      "Download failed for GPWv4 {gpw_year}:",
+      "Download failed for WorldPop {wp_year}:",
       "x" = conditionMessage(result)
     ))
     n_fail <- n_fail + 1L
