@@ -2159,6 +2159,12 @@
       "Maintainer": "Hadley Wickham <hadley@rstudio.com>",
       "Repository": "CRAN"
     },
+    "geodata": {
+      "Package": "geodata",
+      "Version": "0.6-9",
+      "Source": "Repository",
+      "Repository": "CRAN"
+    },
     "getPass": {
       "Package": "getPass",
       "Version": "0.2-4",
