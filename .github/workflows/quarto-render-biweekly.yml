@@ -16,9 +16,7 @@ concurrency:
 
 jobs:
   render:
-    # Pinned: ubuntu-latest moved to 26.04 in Nov 2026 and the renv-locked terra
-    # fails to compile against its newer GDAL. Unpin once renv.lock is updated.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
