@@ -65,7 +65,16 @@ client <- cdsapi$Client()
 
 #--------------- Download daily climate data
 # Output directory
-dir.create("Assets/Dynamic/covars/era5_daily")
+era5_dir <- "Assets/Dynamic/covars/era5_daily"
+# subfolders
+temp_mean_dir <- file.path(era5_dir, "daily_temperature_mean")
+precip_dir <- file.path(era5_dir, "monthly_precipitation")
+
+# recursive = TRUE builds any missing parents (covars/ did not exist);
+# showWarnings = FALSE so re-runs don't warn about existing folders.
+for (d in c(temp_mean_dir, precip_dir)) {
+  dir.create(d, recursive = TRUE, showWarnings = FALSE)
+}
 
 # Download function
 download_era5_daily <- function(client, variable, daily_statistic, years, output_dir, 
@@ -118,7 +127,7 @@ download_era5_daily(
   variable = "2m_temperature",
   daily_statistic = "daily_mean",
   years = 1990:2025,
-  output_dir = "data/era5_daily/daily_temperature_mean"
+  output_dir = temp_mean_dir
 )
 
 # Preciptation  
@@ -127,5 +136,5 @@ download_era5_daily(
   variable = "total_precipitation",
   daily_statistic = "daily_sum",
   years = 1990:2025,
-  output_dir = "data/era5_daily/daily_precipitation"
+  output_dir = precip_dir
 )
