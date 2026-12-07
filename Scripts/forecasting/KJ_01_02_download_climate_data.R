@@ -1,0 +1,131 @@
+#' ---
+#' title: "01_02_download_climate_data"
+#' author: "K Joshi"
+#' 
+#' ---
+#' 
+#' Overview: 
+#' =========
+#' 
+#' Download daily temperature and precipitation data from https://cds.climate.copernicus.eu/datasets/derived-era5-single-levels-daily-statistics?tab=download between 1990 and 2025. 
+#' 
+#' Timeline:
+#' =========
+#' 17-02-2026: Initial commit.
+#' 07-12-2026 (KMS): Raster bounds now come from the GDO's shared
+#'   `request_area` (utils/era5land_download_helpers.R) instead of a bbox over
+#'   the countries in 02_06_seasonal_alignment.R, so this download matches the
+#'   ERA5-Land pipeline's extent. Added a check that the box covers every
+#'   enabled country in pages/country/country-config.csv.
+
+library(reticulate)
+library(tidyverse)
+library(sf)
+
+#--------------- Identify geographic bounds for raster data
+
+# Single source of truth for the CDS extent, shared with 01_download_era5land.R
+# and 01b_stream_era5land.R: [North, West, South, East], CDS convention.
+# Full longitude range, so the Pacific Islands' antimeridian crossing needs no
+# special handling.
+source("Scripts/forecasting/covariates/climate/utils/era5land_download_helpers.R")
+source("Scripts/forecasting/covariates/climate/utils/zonal_aggregate_helpers.R")
+
+# ---- check ----
+# Every enabled GDO country must fall inside the request box.
+enabled_bbox <- load_country_polygons("pages/country/country-config.csv") %>%
+  st_bbox()
+
+box_covers_countries <- enabled_bbox[["ymax"]] <= request_area[1] &&
+  enabled_bbox[["xmin"]] >= request_area[2] &&
+  enabled_bbox[["ymin"]] >= request_area[3] &&
+  enabled_bbox[["xmax"]] <= request_area[4]
+
+if (!box_covers_countries) {
+  cli::cli_abort(c(
+    "{.var request_area} does not cover every enabled country.",
+    "i" = "request_area (N, W, S, E): {request_area}",
+    "i" = "Enabled-country extent (N, W, S, E): {round(enabled_bbox[c('ymax', 'xmin', 'ymin', 'xmax')], 2)}"
+  ))
+}
+
+# ---- log ----
+cli::cli_inform("CDS request area (N, W, S, E): {request_area}")
+
+
+#--------------- Python setup
+# install_python()
+py_require(c("cdsapi"))
+
+cdsapi <- import("cdsapi")
+
+#--------------- Set up API for Climate Data Store
+client <- cdsapi$Client()
+
+
+#--------------- Download daily climate data
+# Output directory
+dir.create("Assets/Dynamic/covars/era5_daily")
+
+# Download function
+download_era5_daily <- function(client, variable, daily_statistic, years, output_dir, 
+                                format = "netcdf",
+                                time_zone = "utc+00:00",
+                                frequency = "3_hourly",
+                                area = request_area){
+  
+  if (!dir.exists(output_dir)){
+    stop("output_dir doesn't exist - make directory and try again")
+  }
+  
+  for(yr in years){
+    
+    request <- list(
+      product_type = "reanalysis",
+      format = format,
+      variable = variable,
+      year = as.character(yr),
+      month = sprintf("%02d", 1:12),
+      day = sprintf("%02d", 1:31),
+      daily_statistic = daily_statistic,
+      time_zone = time_zone,
+      frequency = frequency,
+      area = area
+    )
+    
+    outfile <- file.path(
+      output_dir,
+      sprintf(
+        "era5_%s_%s_%d.nc",
+        paste(variable, collapse = "-"),
+        daily_statistic,
+        yr)
+    )
+    
+    cat("Downloading", daily_statistic, "for", yr, "\n")
+    
+    client$retrieve(
+      "derived-era5-single-levels-daily-statistics",
+      request
+    )$download(outfile)
+    
+  }
+}
+
+# 2m mean temperature
+download_era5_daily(
+  client = client,
+  variable = "2m_temperature",
+  daily_statistic = "daily_mean",
+  years = 1990:2025,
+  output_dir = "data/era5_daily/daily_temperature_mean"
+)
+
+# Preciptation  
+download_era5_daily(
+  client = client,
+  variable = "total_precipitation",
+  daily_statistic = "daily_sum",
+  years = 1990:2025,
+  output_dir = "data/era5_daily/daily_precipitation"
+)
