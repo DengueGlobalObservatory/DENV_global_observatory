@@ -17,6 +17,14 @@
 #'   the countries in 02_06_seasonal_alignment.R, so this download matches the
 #'   ERA5-Land pipeline's extent. Added a check that the box covers every
 #'   enabled country in pages/country/country-config.csv.
+#' 07-12-2026 (KMS): Default `frequency` changed from "3_hourly" to
+#'   "1_hourly". ERA5 reanalysis (HRES) accumulations are "over the hour ...
+#'   ending at the validity date/time" (ECMWF ERA5 data documentation, Mean
+#'   rates/fluxes and accumulations), so summing 3-hourly samples of
+#'   total_precipitation adds 8 one-hour totals, not 24, understating daily
+#'   rainfall by roughly a factor of 3. Temperature (instantaneous) also moves
+#'   to hourly, which slightly improves the daily mean. Request size stays
+#'   within the CDS limit.
 
 library(reticulate)
 library(tidyverse)
@@ -68,7 +76,7 @@ client <- cdsapi$Client()
 era5_dir <- "Assets/Dynamic/covars/era5_daily"
 # subfolders
 temp_mean_dir <- file.path(era5_dir, "daily_temperature_mean")
-precip_dir <- file.path(era5_dir, "monthly_precipitation")
+precip_dir <- file.path(era5_dir, "daily_precipitation")
 
 # recursive = TRUE builds any missing parents (covars/ did not exist);
 # showWarnings = FALSE so re-runs don't warn about existing folders.
@@ -80,7 +88,11 @@ for (d in c(temp_mean_dir, precip_dir)) {
 download_era5_daily <- function(client, variable, daily_statistic, years, output_dir, 
                                 format = "netcdf",
                                 time_zone = "utc+00:00",
-                                frequency = "3_hourly",
+                                # 1-hourly, not 3-hourly: ERA5 reanalysis
+                                # precipitation is a 1-hour accumulation, so a
+                                # daily_sum of 3-hourly samples covers only ~8
+                                # of 24 hours (see Timeline 07-12-2026).
+                                frequency = "1_hourly",
                                 area = request_area){
   
   if (!dir.exists(output_dir)){
