@@ -154,3 +154,88 @@ test_that("load_country_polygons resolves all enabled countries, one row each", 
   expect_equal(anyDuplicated(polys$iso3), 0)
   expect_true(all(c("GUF", "GLP", "MTQ", "REU", "ATG") %in% polys$iso3))
 })
+
+test_that("all-countries mode returns unique, coded units that include the enabled set", {
+  polys_all <- load_country_polygons("pages/country/country-config.csv", all_countries = TRUE)
+  polys_en <- load_country_polygons("pages/country/country-config.csv")
+
+  expect_gt(nrow(polys_all), nrow(polys_en))
+  expect_equal(anyDuplicated(polys_all$iso3), 0)
+  expect_false(any(is.na(polys_all$iso3) | polys_all$iso3 == "-99"))
+  expect_true(all(polys_en$iso3 %in% polys_all$iso3))
+})
+
+test_that("month tables round-trip and completeness is read back per month", {
+  d <- withr::local_tempdir()
+  df <- tibble::tibble(iso3 = c("AAA", "BBB"), year_month = as.Date("2021-04-01"), precip_rate_m = c(0.1, 0.2))
+
+  expect_equal(nrow(read_done_months(d, "precip")), 0)
+
+  write_month_table(df, month_table_path(d, "precip", as.Date("2021-04-01")))
+  done <- read_done_months(d, "precip")
+
+  expect_equal(done$year_month, rep(as.Date("2021-04-01"), 2))
+  expect_setequal(done$iso3, c("AAA", "BBB"))
+  expect_equal(basename(month_table_path(d, "precip", as.Date("2021-04-01"))), "precip_2021_04.csv")
+})
+
+test_that("extract_temperature_month combines the three statistics per country-day", {
+  mk <- function(v) {
+    r <- make_grid(rep(v, 16 * 30), nlyr = 30)
+    f <- withr::local_tempfile(fileext = ".tif", .local_envir = parent.frame(2))
+    terra::writeRaster(r, f)
+    f
+  }
+  files <- c(temp_mean = mk(10), temp_min = mk(5), temp_max = mk(15))
+  polys <- box_poly("AAA", 0, 4, 0, 4)
+
+  res <- extract_temperature_month(as.Date("2021-04-01"), files, polys, make_grid(1))
+
+  expect_equal(nrow(res), 30)
+  expect_equal(unique(res$temp_mean), 10)
+  expect_equal(unique(res$temp_min), 5)
+  expect_equal(unique(res$temp_max), 15)
+  expect_equal(range(res$date), as.Date(c("2021-04-01", "2021-04-30")))
+})
+
+test_that("process_chunk splits a multi-month chunk into the right days per month", {
+  source("Scripts/forecasting/covariates/climate/utils/cds_chunk_helpers.R")
+  raw <- withr::local_tempdir()
+  tables <- withr::local_tempdir()
+
+  # Jan-Feb 2012 = 31 + 29 = 60 daily layers; layer i holds the value i (+100 / +200 for min / max).
+  write_chunk <- function(source, offset) {
+    r <- make_grid(unlist(lapply(1:60, function(i) rep(i + offset, 16))), nlyr = 60)
+    suppressWarnings(terra::writeRaster(r, file.path(raw, chunk_file(source, 2012, 1, 2))))
+  }
+  write_chunk("temp_daily_mean", 0)
+  write_chunk("temp_daily_minimum", -100)
+  write_chunk("temp_daily_maximum", 100)
+
+  polys <- box_poly("AAA", 0, 4, 0, 4)
+  process_chunk("temperature", raw, 2012, 1, 2, polys, function(ym) make_grid(1), tables, months = as.Date("2012-02-01"))
+
+  feb <- readr::read_csv(month_table_path(tables, "temperature", as.Date("2012-02-01")), show_col_types = FALSE)
+  expect_equal(nrow(feb), 29)
+  expect_equal(feb$temp_mean[c(1, 29)], c(32, 60))   # Feb 1 is layer 32, Feb 29 is layer 60
+  expect_equal(feb$temp_min[1], 32 - 100)
+  expect_equal(feb$temp_max[1], 32 + 100)
+  expect_false(file.exists(month_table_path(tables, "temperature", as.Date("2012-01-01"))))
+})
+
+test_that("process_chunk skips months missing from a short chunk instead of failing", {
+  source("Scripts/forecasting/covariates/climate/utils/cds_chunk_helpers.R")
+  raw <- withr::local_tempdir()
+  tables <- withr::local_tempdir()
+
+  # Chunk requested for Aug-Sep but CDS only returned August's precipitation.
+  r <- make_grid(rep(1, 16), nlyr = 1)
+  suppressWarnings(terra::writeRaster(r, file.path(raw, chunk_file("precip", 2026, 8, 9))))
+
+  written <- process_chunk("precip", raw, 2026, 8, 9, box_poly("AAA", 0, 4, 0, 4), function(ym) make_grid(1), tables) %>%
+    suppressMessages()
+
+  expect_length(written, 1)
+  expect_true(file.exists(month_table_path(tables, "precip", as.Date("2026-08-01"))))
+  expect_false(file.exists(month_table_path(tables, "precip", as.Date("2026-09-01"))))
+})

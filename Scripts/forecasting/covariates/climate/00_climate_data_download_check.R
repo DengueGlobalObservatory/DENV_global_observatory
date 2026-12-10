@@ -15,18 +15,10 @@
 #'
 #' The test to pass are:
 #'    1. File integrity
-#'    2. dimensions ( time and extent)
+#'    2. dimensions (time and extent)
 #'
 #' Each .nc file under `covars_dir` is checked once and gets a single
 #' pass/fail covering both tests.
-#'
-#' Expected grid values come from the shared `request_area`
-#' (utils/era5land_download_helpers.R), the same object the download used, so
-#' the check cannot drift from the request. terra does not parse the time axis
-#' of these files as time (`terra::time()` returns NA); the `valid_time` offsets
-#' come through as `terra::depth()` (days since the origin in the `valid_time`
-#' units metadata), so dates are rebuilt from those. Checked on the 2015 files
-#' 08-12-2026.
 #'
 #' Input : Assets/Dynamic/covars/era5_daily/<variable folder>/era5_*_<year>.nc
 #' Output: console report (one pass/fail line per file)
@@ -35,6 +27,8 @@
 #' ========
 #' 08-12-2026: Created. Header and setup (config, expected values, file
 #'   manifest); checks to follow.
+#' 08-12-2026: Section 1, file integrity (opens, last layer readable,
+#'   variable, units), recorded per file in `file_manifest`.
 
 # ---- Set up ---------------------------------------
 suppressPackageStartupMessages({
@@ -141,3 +135,81 @@ file_manifest %>%
   })
 
 
+# ---- 1. file integrity ---------------------------------------
+# checks include: (a) the file opens and is not truncated (b) it
+# contains the expected variable (c) the units match
+
+#' Check one ERA5 file opens, reads, and holds the expected variable and units.
+#'
+#' Problems are recorded, not raised, so one bad file does not stop the run.
+#' terra reads only the header when opening a file, so a cut-off download can
+#' still open; reading the values of the last layer, the part a truncated file
+#' is missing, catches it.
+#'
+#' @param path Path to the `.nc` file.
+#' @param varname Expected NetCDF variable name (e.g. `"tp"`).
+#' @param units Expected units string (e.g. `"m"`).
+#' @return One-row tibble: `integrity_pass` (lgl) and `integrity_issue` (chr,
+#'   `NA` when the file passes, otherwise every problem found, `; `-separated).
+check_file_integrity <- function(path, varname, units) {
+  issues <- character()
+
+  # --check--: (a) the file opens. A truncated NetCDF fails here (tested
+  # 08-12-2026 on copies cut to 10% and 80%); GDAL's own warning is
+  # suppressed, as the issue text below replaces it.
+  r <- tryCatch(suppressWarnings(terra::rast(path)), error = function(e) e)
+  if (inherits(r, "error")) {
+    return(tibble::tibble(
+      integrity_pass = FALSE,
+      integrity_issue = "does not open as a NetCDF raster (truncated or corrupt)"
+    ))
+  }
+
+  # --check--: (a) not truncated - the last layer's values can be read
+  last_layer <- tryCatch(terra::values(r[[terra::nlyr(r)]]), error = function(e) e)
+  if (inherits(last_layer, "error")) {
+    issues <- c(issues, paste("last layer unreadable:", conditionMessage(last_layer)))
+  }
+
+  # --check--: (b) holds the expected variable, and only that one
+  file_vars <- unique(terra::varnames(r))
+  if (!identical(file_vars, varname)) {
+    issues <- c(issues, paste0(
+      "variable ", paste(file_vars, collapse = ", "), ", expected ", varname
+    ))
+  }
+
+  # --check--: (c) units match
+  file_units <- unique(terra::units(r))
+  if (!identical(file_units, units)) {
+    issues <- c(issues, paste0(
+      "units ", paste(file_units, collapse = ", "), ", expected ", units
+    ))
+  }
+
+  tibble::tibble(
+    integrity_pass = length(issues) == 0,
+    integrity_issue = if (length(issues) == 0) NA_character_ else paste(issues, collapse = "; ")
+  )
+}
+
+# Run on every file; results are added to the reference table as columns, so
+# section 2 adds its own and the final report reads both.
+integrity_results <- file_manifest %>%
+  dplyr::select(path, varname, units) %>%
+  purrr::pmap(check_file_integrity) %>%
+  purrr::list_rbind()
+
+file_manifest <- dplyr::bind_cols(file_manifest, integrity_results)
+
+# --log--: how many files passed integrity
+cli::cli_h2("1. File integrity")
+cli::cli_inform(
+  "{sum(file_manifest$integrity_pass)} of {nrow(file_manifest)} file{?s} passed."
+)
+
+
+# ---- 2. Dimensions ---------------------------------------
+# checks include: (a) layer count equals the days in the year
+# and starts on 01-Jan and 31-Dec (b) resolution is correct
+# (c) extent (/grid) is correct
