@@ -103,7 +103,8 @@ download_era5_daily <- function(client, variable, daily_statistic, years, output
     
     request <- list(
       product_type = "reanalysis",
-      format = format,
+      # the request format has been updated to request data_format
+      data_format = format,
       variable = variable,
       year = as.character(yr),
       month = sprintf("%02d", 1:12),
@@ -133,20 +134,24 @@ download_era5_daily <- function(client, variable, daily_statistic, years, output
   }
 }
 
-# 2m mean temperature
-download_era5_daily(
-  client = client,
-  variable = "2m_temperature",
-  daily_statistic = "daily_mean",
-  years = 1990:2025,
-  output_dir = temp_mean_dir
-)
+# set download years
+dw_years <- 2017:2025
 
-# Preciptation  
+for( i in dw_years){
+
+download_era5_daily(
+     client = client,
+     variable = "2m_temperature",
+     daily_statistic = "daily_mean",
+     years = 2022,
+     output_dir = temp_mean_dir
+   )
+# Precipitation  
 download_era5_daily(
   client = client,
   variable = "total_precipitation",
   daily_statistic = "daily_sum",
-  years = 1990:2025,
+  years = i,
   output_dir = precip_dir
 )
+}
