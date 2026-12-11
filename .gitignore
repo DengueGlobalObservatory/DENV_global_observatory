@@ -49,3 +49,6 @@ references.bib
 observatory_methods_report.md
 ASTMH_2026_abstract_draft.md
 ~$000_GDO_Cover_Letter.docx
+
+# Raw ERA5 climate downloads (tens of GB; kept in Dropbox, never committed)
+Assets/Dynamic/covars/

@@ -340,6 +340,20 @@ Not sourced yet — no covariate data exists in the repo at this point.
 *Add: candidate covariates under consideration, sourcing plan, coverage.*
 :::
 
+::: {.callout-warning title="Pinned (07-12-2026): climate download is interim, not yet a pipeline"}
+**Now:** `KJ_01_02_download_climate_data.R` (ERA5 single-levels daily statistics, 1-hourly, shared `request_area`) is used as a one-off historic backfill, 2015–2025, after a one-year timing test. This is enough for model development and hindcasts, but not for regular forecasts.
+
+**Needed before regular forecasting** (from the 07-12-2026 review of `download_era5_daily()`):
+
+- *Incremental updates:* add new months as they appear (ERA5 lags about 5 days) and re-download the last ~3 months each run, because preliminary ERA5T values are revised.
+- *Robustness:* skip years/months already on disk, write to a temporary file and rename on success, retry failed requests, keep a log or checkpoint of what has been downloaded, and check each file's layer count against the days in the period.
+- *Throughput:* submit requests without waiting, with at most 2 in flight (the CDS per-dataset queue cap), newest first, alternating variables.
+- *Reuse:* `01b_stream_era5land.R` and `utils/cds_chunk_helpers.R` already do all of the above for ERA5-Land, so adapt them rather than rebuilding.
+- *Where it runs and where data lives:* tens of GB is too large for GitHub Actions or the repo (`Assets/Dynamic/covars/` is gitignored). This needs a scheduled job on a machine or server with storage, ideally outside Dropbox.
+- *Covariates at forecast time:* ERA5 contains no future months, so forecasts 1–4 months ahead need either covariates lagged by at least the forecast horizon, or seasonal climate forecasts (e.g. C3S/SEAS5) as an additional input. This is a model-design decision, not just plumbing.
+- *Loose ends:* `KJ_02_09` still reads `data/era5_daily/`; check the first file for a duplicate ±180° longitude column (1441 vs 1440); days are UTC days.
+:::
+
 ------------------------------------------------------------------------
 
 # Data characterisation & scenario strata {#sec-strata}
