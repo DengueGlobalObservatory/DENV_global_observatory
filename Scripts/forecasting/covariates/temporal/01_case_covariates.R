@@ -18,6 +18,7 @@
 #' ========
 #' 14-12-2026: Created. Step 1: settings and read the training panel.
 #' 14-12-2026: Step 2: one row per country, forecast origin and lead.
+#' 14-12-2026: Step 3: last recorded cases at each origin and their age.
 
 # ---- Setup ------------------------------------------------------------------
 library(dplyr)
@@ -66,3 +67,21 @@ case_covariates <- crossing(
   filter(origin_date >= first_month) |>  # no data exists before this
   mutate(target_date = origin_date %m+% months(horizon)) |>  # month forecast
   select(iso3, origin_date, horizon, target_date)
+
+# ----COVAR 1: Last recorded cases at each origin -------------------------------------
+# recorded months only: leaves out nowcast ("estimated") and gap months
+recorded <- panel |>
+  filter(data_status %in% c("observed", "corrected")) |>
+  select(iso3, last_recorded_date = date, cases_last_recorded = cases)
+
+# closest() picks the latest recorded month at or before each origin
+case_covariates <- case_covariates |>
+  left_join(
+    recorded,
+    by = join_by(iso3, closest(origin_date >= last_recorded_date)),
+    relationship = "many-to-one"  # errors if an origin matches two rows
+  ) |>
+  # age of that value at the origin, 0 = recorded in the origin month itself
+  mutate(months_since_recorded = time_length(
+    interval(last_recorded_date, origin_date), unit = "month"
+  ))
