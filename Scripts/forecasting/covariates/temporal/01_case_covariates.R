@@ -19,6 +19,7 @@
 #' 14-12-2026: Created. Step 1: settings and read the training panel.
 #' 14-12-2026: Step 2: one row per country, forecast origin and lead.
 #' 14-12-2026: Step 3: last recorded cases at each origin and their age.
+#' 14-12-2026: Step 4: cases in the same month last year.
 
 # ---- Setup ------------------------------------------------------------------
 library(dplyr)
@@ -85,3 +86,19 @@ case_covariates <- case_covariates |>
   mutate(months_since_recorded = time_length(
     interval(last_recorded_date, origin_date), unit = "month"
   ))
+
+# ----COVAR 2: Same month last year --------------------------------------------
+# move each recorded month forward a year so it lines up with a target month
+# the value comes from 12 months before the target month. Targets are at most 6
+# months after the origin, so that month is 6 to 11 months before the origin
+last_year <- recorded |>
+  mutate(target_date = last_recorded_date %m+% months(12)) |>
+  select(iso3, target_date, cases_same_month_last_year = cases_last_recorded)
+
+# NA where the month a year earlier has no recorded value
+case_covariates <- case_covariates |>
+  left_join(
+    last_year,
+    by = join_by(iso3, target_date),
+    relationship = "many-to-one"  # one value per country and target month
+  )
