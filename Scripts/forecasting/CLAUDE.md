@@ -33,6 +33,8 @@ run in shadow. Evaluation results feed back into model revision.
   and the GDO nowcast method.
 - **Horizon:** 1 to 6 months ahead (may be reduced later).
 - **Response:** monthly cases after delay correction, plus nowcast months.
+- **Training snapshot:** pinned to `Output/2026_08_01/` in `00_config.R`.
+  Newer pipeline runs are not used until it is re-pinned.
 - **Truth:** corrected cases; models are also scored against nowcast estimates.
 - **Hindcast:** rolling origin from January 2016; training windows of 5, 7 and
   10 years and expanding; a country needs 36 observed months.
@@ -74,7 +76,7 @@ spatial and climate work.
 
 | Lane | Script | Status | What it does |
 |---|---|---|---|
-| Temporal | `01_case_covariates.R` | Planned | Basic temporal covariates |
+| Temporal | `covariates/temporal/01_case_covariates.R` | In progress | Basic temporal covariates; being built step by step |
 | Temporal | `02_season_share.R` | Planned | Secondary: season share |
 | Spatial | `01_neighbours_region.R` | Planned | Neighbour matrix and region from `base_map.gpkg` |
 | Spatial | `02_connectivity.R` | Planned | Secondary: connectivity matrix |
@@ -152,6 +154,28 @@ All models enter evaluation at the same point.
   `temp` factor. `climate_response_functions.R` has the corrected form.
 - `KJ_02_09_extract_climate_data.R` and `02_10_generate_abs_exposure_df.R`
   source files from Kishen's repository that are not in this one.
+- Open question: the climate backfill starts in 2015 but the hindcast starts
+  in January 2016. Early origins have about a year of climate data, and a full
+  10-year window only from about 2025. Download earlier years or limit how the
+  climate model is compared.
+- 12 countries had no ERA5-Land data and were set to be excluded from climate
+  covariates (2 October 2026): BLM, COK, KIR, MAF, MDV, MHL, SXM, SYC, TON,
+  TUV, VGB, WLF. Re-check them against the ERA5 files before excluding.
+
+## To discuss with the group
+
+- **Forecast origin and reporting lag** (raised 14 December 2026, not decided).
+  Countries' last recorded months differ, so forecasting 1 to 6 months from
+  each one gives each country different target months. Options:
+  - forecast from each country's last recorded month;
+  - use one origin, the prior month, with missing months filled by the nowcast
+    (Katie's suggestion to consider);
+  - use one origin, with the last recorded value and its age as covariates and
+    no nowcast.
+
+  In the 1 August 2026 run, 84 of 96 countries had data to July, but only 2 had
+  a recorded July value: 49 were one month behind, 24 two or three, and 9 four
+  or more.
 
 ## Board conventions (page 2)
 
@@ -166,3 +190,8 @@ All models enter evaluation at the same point.
 ## Change log
 
 - 2026-12-11: framework and script map agreed; file created.
+- 2026-12-11: added the pinned snapshot, the climate-years question and the
+  12-country check. No status changes; board not updated.
+- 2026-12-14: added the forecast-origin question for the group. No status
+  changes; board not updated.
+- 2026-12-14: `01_case_covariates.R` started (step 1, reads the panel).
