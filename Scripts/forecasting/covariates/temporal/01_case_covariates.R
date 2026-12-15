@@ -12,7 +12,7 @@
 #' Run from the DENV_global_observatory repo root.
 #'
 #' Input : Output/forecasting/training_data/training_panel_<snapshot_date>.csv
-#' Output: Output/forecasting/covariates/temporal/  (written in a later step)
+#' Output: Output/forecasting/covariates/temporal/case_covariates_<snapshot_date>.csv
 #'
 #' Timeline:
 #' ========
@@ -20,7 +20,8 @@
 #'   row per country, forecast origin and lead; last recorded cases and their
 #'   age; cases in the target month last year; mean and median total of recent
 #'   complete seasons.
-#' 15-12-2026: COVAR 2b: mean cases in the target month over the last 5 years.
+#' 15-12-2026: COVAR 2b: mean cases in the target month over the last 5 years;
+#'   note that the nowcast prior month is not built yet; save the table.
 
 # ---- Setup ------------------------------------------------------------------
 library(dplyr)
@@ -181,3 +182,19 @@ case_covariates <- case_covariates |>
     by = join_by(iso3, origin_date),
     relationship = "many-to-one"  # one summary per country and origin
   )
+
+# ----NOTE: Nowcast prior month, not built yet ---------------------------------
+# Each row has the last recorded value and its age (months_since_recorded) but
+# no nowcast value for the months after it. Current idea is that model should
+# be built with recorded data but tested on nowcast -- need feedback
+
+# ---- Save the table ---------------------------------------------------------
+# one file per snapshot; write_csv() does not create the folder, so make it
+# first (no warning if it already exists)
+out_dir <- file.path(forecast_out, "covariates", "temporal")
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+
+write_csv(
+  case_covariates,
+  file.path(out_dir, paste0("case_covariates_", snapshot_date, ".csv"))
+)

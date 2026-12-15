@@ -76,7 +76,7 @@ spatial and climate work.
 
 | Lane | Script | Status | What it does |
 |---|---|---|---|
-| Temporal | `covariates/temporal/01_case_covariates.R` | In progress | Basic temporal covariates; being built step by step |
+| Temporal | `covariates/temporal/01_case_covariates.R` | In progress | Basic temporal covariates; runs and saves a CSV; the nowcast prior month waits on the group's origin decision |
 | Temporal | `02_season_share.R` | Planned | Secondary: season share |
 | Spatial | `01_neighbours_region.R` | Planned | Neighbour matrix and region from `base_map.gpkg` |
 | Spatial | `02_connectivity.R` | Planned | Secondary: connectivity matrix |
@@ -199,3 +199,6 @@ All models enter evaluation at the same point.
   (seasons ending within 6 years, at least 2; set in `00_config.R`).
 - 2026-12-15: added a basic temporal covariate, mean cases in the target month
   over the last 5 years (at least 2 years; settings in `00_config.R`).
+- 2026-12-15: `01_case_covariates.R` runs end to end and saves
+  `Output/forecasting/covariates/temporal/case_covariates_<snapshot>.csv`. The
+  nowcast prior month was skipped for now (see "To discuss with the group").
