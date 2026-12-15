@@ -16,10 +16,10 @@
 #'
 #' Timeline:
 #' ========
-#' 14-12-2026: Created. Step 1: settings and read the training panel.
-#' 14-12-2026: Step 2: one row per country, forecast origin and lead.
-#' 14-12-2026: Step 3: last recorded cases at each origin and their age.
-#' 14-12-2026: Step 4: cases in the same month last year.
+#' 14-12-2026: Created. Steps 1-5: settings and read the training panel; one
+#'   row per country, forecast origin and lead; last recorded cases and their
+#'   age; cases in the same month last year; mean and median total of recent
+#'   complete seasons.
 
 # ---- Setup ------------------------------------------------------------------
 library(dplyr)
@@ -101,4 +101,53 @@ case_covariates <- case_covariates |>
     last_year,
     by = join_by(iso3, target_date),
     relationship = "many-to-one"  # one value per country and target month
+  )
+
+# ----COVAR 3: Season total over recent complete seasons -----------------------
+# one total per country and season, from recorded months only. A season runs 12
+# months from the country's low month and is named by the year it starts in
+season_totals <- panel |>
+  filter(data_status %in% c("observed", "corrected")) |>
+  mutate(season_start_year = if_else(
+    month(date) >= mean_low_month, year(date), year(date) - 1
+  )) |>
+  group_by(iso3, season_start_year) |>
+  summarise(
+    season_total = sum(cases),
+    n_months     = n(),
+    season_end   = max(date),
+    .groups      = "drop"
+  ) |>
+  filter(n_months == 12)  # a season with any gap is left out
+
+# for each origin, the most recent seasons that had already ended
+season_summary <- case_covariates |>
+  distinct(iso3, origin_date) |>
+  mutate(oldest_allowed = origin_date %m-% years(max_season_age_years)) |>
+  left_join(
+    season_totals,
+    by = join_by(iso3, origin_date >= season_end, oldest_allowed < season_end)
+  ) |>
+  group_by(iso3, origin_date) |>
+  slice_max(season_end, n = n_recent_seasons) |>
+  summarise(
+    seasons_used        = sum(!is.na(season_total)),  # 0 if none matched
+    season_total_mean   = mean(season_total),
+    season_total_median = median(season_total),
+    .groups             = "drop"
+  ) |>
+  mutate(
+    season_total_mean = if_else(
+      seasons_used >= min_recent_seasons, season_total_mean, NA
+    ),
+    season_total_median = if_else(
+      seasons_used >= min_recent_seasons, season_total_median, NA
+    )
+  )
+
+case_covariates <- case_covariates |>
+  left_join(
+    season_summary,
+    by = join_by(iso3, origin_date),
+    relationship = "many-to-one"  # one summary per country and origin
   )

@@ -21,6 +21,7 @@
 #' 17-09-2026: seasonality_signal switched from a tertile split of
 #'   seasonal_concentration to Kishen Joshi's seasonality clusters
 #'   (seasonality_cluster_ref) - see 02_data_summary.R.
+#' 14-12-2026: Added the recent-season settings for the temporal covariates.
 
 # ---- Pinned training snapshot ----------------------------------------------
 # The forecast layer trains and backtests against a frozen pipeline run, not a
@@ -66,6 +67,11 @@ roll_windows <- c(                             # training-window lengths, in mon
 min_train_months <- 36L                        # a country needs this many observed
                                                # months in-window to enter a fit
 origin_start <- as.Date("2016-01-01")          # earliest rolling-origin month
+
+# ---- Recent seasons used by the temporal covariates -----------------------
+n_recent_seasons     <- 4L                     # complete seasons to summarise
+max_season_age_years <- 6L                     # ignore seasons that ended earlier
+min_recent_seasons   <- 2L                     # fewer than this => blank (NA)
 
 # ---- Model output quantile schema ------------------------------------------
 # Single source of truth for the five predictive quantiles every model targets
