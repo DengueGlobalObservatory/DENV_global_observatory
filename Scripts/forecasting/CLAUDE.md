@@ -49,7 +49,7 @@ run in shadow. Evaluation results feed back into model revision.
 
 | Covariates | Basic | Secondary |
 |---|---|---|
-| Temporal | Cases in the last recorded month; same month last year; mean and median season total over the last 4 complete seasons | Monthly share of the season, last 4 complete seasons |
+| Temporal | Cases in the last recorded month; cases in the target month last year; mean cases in the target month over the last 5 years; mean and median season total over the last 4 complete seasons | Monthly share of the season, last 4 complete seasons |
 | Spatial | Nearest-neighbour matrix; region (BYM2 not yet decided) | Connectivity neighbour matrix |
 | Climate (ERA5, total-population weighted) | Mean, max and min temperature; total and mean daily rainfall | Days above a temperature-curve threshold; mean rainfall on rainy days |
 
@@ -197,3 +197,5 @@ All models enter evaluation at the same point.
 - 2026-12-14: `01_case_covariates.R` started (step 1, reads the panel).
 - 2026-12-14: temporal covariates use the last 4 complete seasons, not 5 years
   (seasons ending within 6 years, at least 2; set in `00_config.R`).
+- 2026-12-15: added a basic temporal covariate, mean cases in the target month
+  over the last 5 years (at least 2 years; settings in `00_config.R`).

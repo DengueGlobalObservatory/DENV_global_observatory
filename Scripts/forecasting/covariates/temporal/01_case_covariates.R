@@ -18,8 +18,9 @@
 #' ========
 #' 14-12-2026: Created. Steps 1-5: settings and read the training panel; one
 #'   row per country, forecast origin and lead; last recorded cases and their
-#'   age; cases in the same month last year; mean and median total of recent
+#'   age; cases in the target month last year; mean and median total of recent
 #'   complete seasons.
+#' 15-12-2026: COVAR 2b: mean cases in the target month over the last 5 years.
 
 # ---- Setup ------------------------------------------------------------------
 library(dplyr)
@@ -87,13 +88,13 @@ case_covariates <- case_covariates |>
     interval(last_recorded_date, origin_date), unit = "month"
   ))
 
-# ----COVAR 2: Same month last year --------------------------------------------
+# ----COVAR 2: Target month last year --------------------------------------------
 # move each recorded month forward a year so it lines up with a target month
 # the value comes from 12 months before the target month. Targets are at most 6
 # months after the origin, so that month is 6 to 11 months before the origin
 last_year <- recorded |>
   mutate(target_date = last_recorded_date %m+% months(12)) |>
-  select(iso3, target_date, cases_same_month_last_year = cases_last_recorded)
+  select(iso3, target_date, cases_target_month_last_year = cases_last_recorded)
 
 # NA where the month a year earlier has no recorded value
 case_covariates <- case_covariates |>
@@ -102,6 +103,35 @@ case_covariates <- case_covariates |>
     by = join_by(iso3, target_date),
     relationship = "many-to-one"  # one value per country and target month
   )
+
+# ----COVAR 2b: Mean cases in the target month, last 5 years -------------------
+# move each recorded month forward 1 to 5 years, then average the months that
+# land on the same target month. The newest is 12 months before the target, so
+# all of them are before the origin
+target_month_years <- crossing(
+  recorded,
+  years_ahead = seq_len(n_recent_years)
+) |>
+  mutate(target_date = last_recorded_date %m+% years(years_ahead)) |>
+  group_by(iso3, target_date) |>
+  summarise(
+    target_month_years_used = n(),  # years with a recorded value
+    cases_target_month_mean = mean(cases_last_recorded),
+    .groups = "drop"
+  ) |>
+  mutate(
+    cases_target_month_mean = if_else(
+      target_month_years_used >= min_recent_years, cases_target_month_mean, NA
+    )
+  )
+
+case_covariates <- case_covariates |>
+  left_join(
+    target_month_years,
+    by = join_by(iso3, target_date),
+    relationship = "many-to-one"  # one summary per country and target month
+  ) |>
+  mutate(target_month_years_used = replace_na(target_month_years_used, 0L))
 
 # ----COVAR 3: Season total over recent complete seasons -----------------------
 # one total per country and season, from recorded months only. A season runs 12
