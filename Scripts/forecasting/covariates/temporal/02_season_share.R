@@ -21,7 +21,8 @@
 #' Timeline:
 #' ========
 #' 15-12-2026: Created. Step 1: read the training panel and the forecast grid.
-#' 17-12-2026: COVAR 1: each month's share of its complete season.
+#' 17-12-2026: COVAR 1: each month's share of its complete season; mean share
+#'   of the target month over recent complete seasons.
 
 # ---- Setup ------------------------------------------------------------------
 library(dplyr)
@@ -87,3 +88,50 @@ season_months <- panel |>
     month_share    = if_else(season_total > 0, cases / season_total, NA)
   ) |>
   ungroup()
+
+# ----COVAR 1b: Mean share of the target month, recent seasons -----------------
+# one row per country and complete season
+seasons <- season_months |>
+  distinct(iso3, season_start_year, season_end, season_total)
+
+# for each origin, the most recent seasons that had already ended
+recent_seasons <- season_covariates |>
+  distinct(iso3, origin_date) |>
+  mutate(oldest_allowed = origin_date %m-% years(max_season_age_years)) |>
+  inner_join(
+    seasons,
+    by = join_by(iso3, origin_date >= season_end, oldest_allowed < season_end)
+  ) |>
+  group_by(iso3, origin_date) |>
+  slice_max(season_end, n = n_recent_seasons) |>
+  ungroup()
+
+# average each calendar month's share over those seasons
+target_shares <- recent_seasons |>
+  inner_join(
+    select(season_months, iso3, season_start_year, calendar_month, month_share),
+    by = join_by(iso3, season_start_year),
+    relationship = "many-to-many"  # 12 months a season, many origins a season
+  ) |>
+  group_by(iso3, origin_date, calendar_month) |>
+  summarise(
+    share_seasons_used      = sum(!is.na(month_share)),
+    target_month_share_mean = mean(month_share, na.rm = TRUE),
+    .groups                 = "drop"
+  ) |>
+  mutate(
+    target_month_share_mean = if_else(
+      share_seasons_used >= min_recent_seasons, target_month_share_mean, NA
+    )
+  )
+
+# attach the share for the calendar month being forecast
+season_covariates <- season_covariates |>
+  mutate(calendar_month = month(target_date)) |>
+  left_join(
+    target_shares,
+    by = join_by(iso3, origin_date, calendar_month),
+    relationship = "many-to-one"  # one share per country, origin and month
+  ) |>
+  mutate(share_seasons_used = replace_na(share_seasons_used, 0L)) |>
+  select(-calendar_month)
