@@ -21,6 +21,7 @@
 #' Timeline:
 #' ========
 #' 15-12-2026: Created. Step 1: read the training panel and the forecast grid.
+#' 17-12-2026: COVAR 1: each month's share of its complete season.
 
 # ---- Setup ------------------------------------------------------------------
 library(dplyr)
@@ -67,3 +68,22 @@ season_covariates <- read_csv(
     target_date = col_date()   # month being forecast
   )
 )
+
+# ----COVAR 1: Monthly share of the season -------------------------------------
+# one row per country and month, for complete seasons only. A season runs 12
+# months from the country's low month and is named by the year it starts in
+season_months <- panel |>
+  filter(data_status %in% c("observed", "corrected")) |>
+  mutate(season_start_year = if_else(
+    month(date) >= mean_low_month, year(date), year(date) - 1
+  )) |>
+  group_by(iso3, season_start_year) |>
+  filter(n() == 12) |>  # a season with any gap is left out
+  mutate(
+    calendar_month = month(date),
+    season_end     = max(date),
+    season_total   = sum(cases),
+    # this month's share of the season; blank if the season had no cases
+    month_share    = if_else(season_total > 0, cases / season_total, NA)
+  ) |>
+  ungroup()
