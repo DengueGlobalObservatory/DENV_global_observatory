@@ -54,23 +54,23 @@
 "South America","Argentina","PAHO","Observed",2025,5,10,1976,17533,17635,4241,0.17,56040,0.95
 "South America","Argentina","PAHO","Observed",2025,6,11,86,17619,17635,883,0.03,56924,0.99
 "South America","Argentina","PAHO","Observed",2025,7,12,16,17635,17635,314,0.01,57238,1
-"South America","Argentina","PAHO","Observed",2025,8,1,4,17639,1458,50,0.01,50,0.01
-"South America","Argentina","WHO","Observed",2025,9,2,0,17639,1458,123,0.01,174,0.02
-"South America","Argentina","PAHO","Observed",2025,10,3,3,17642,1458,96,0.02,269,0.05
-"South America","Argentina","PAHO","Observed",2025,11,4,3,17645,1458,159,0.03,428,0.07
-"South America","Argentina","PAHO","Observed",2025,12,5,1359,19004,1458,1608,0.07,2036,0.14
-"South America","Argentina","PAHO","Observed",2026,1,6,6,6,1458,2533,0.04,4569,0.17
-"South America","Argentina","PAHO","Observed",2026,2,7,9,15,1458,6904,0.09,11473,0.26
-"South America","Argentina","PAHO","Observed",2026,3,8,26,41,1458,23878,0.24,35351,0.5
-"South America","Argentina","PAHO","Observed",2026,4,9,16,57,1458,16448,0.28,51800,0.79
-"South America","Argentina","PAHO","Observed",2026,5,10,9,66,1458,4241,0.17,56040,0.95
-"South America","Argentina","PAHO","Observed",2026,6,11,15,81,1458,883,0.03,56924,0.99
-"South America","Argentina","PAHO","Observed",2026,7,12,8,89,1458,314,0.01,57238,1
-"South America","Argentina","PAHO","Observed",2026,8,1,2,91,212,50,0.01,50,0.01
-"South America","Argentina","PAHO","Observed",2026,9,2,3,94,212,123,0.01,174,0.02
-"South America","Argentina","PAHO","Observed",2026,10,3,3,97,212,96,0.02,269,0.05
-"South America","Argentina","PAHO","Observed",2026,11,4,7,104,212,159,0.03,428,0.07
-"South America","Argentina",NA,"Unobserved",2026,12,5,NA,NA,212,1608,0.07,2036,0.14
+"South America","Argentina","PAHO","Observed",2025,8,1,4,17639,1471,50,0.01,50,0.01
+"South America","Argentina","WHO","Observed",2025,9,2,0,17639,1471,123,0.01,174,0.02
+"South America","Argentina","PAHO","Observed",2025,10,3,3,17642,1471,96,0.02,269,0.05
+"South America","Argentina","PAHO","Observed",2025,11,4,3,17645,1471,159,0.03,428,0.07
+"South America","Argentina","PAHO","Observed",2025,12,5,1373,19018,1471,1608,0.07,2036,0.14
+"South America","Argentina","PAHO","Observed",2026,1,6,6,6,1471,2533,0.04,4569,0.17
+"South America","Argentina","PAHO","Observed",2026,2,7,9,15,1471,6904,0.09,11473,0.26
+"South America","Argentina","PAHO","Observed",2026,3,8,26,41,1471,23878,0.24,35351,0.5
+"South America","Argentina","PAHO","Observed",2026,4,9,15,56,1471,16448,0.28,51800,0.79
+"South America","Argentina","PAHO","Observed",2026,5,10,7,63,1471,4241,0.17,56040,0.95
+"South America","Argentina","PAHO","Observed",2026,6,11,12,75,1471,883,0.03,56924,0.99
+"South America","Argentina","PAHO","Observed",2026,7,12,13,88,1471,314,0.01,57238,1
+"South America","Argentina","WHO","Observed",2026,8,1,2,90,226,50,0.01,50,0.01
+"South America","Argentina","PAHO","Observed",2026,9,2,3,93,226,123,0.01,174,0.02
+"South America","Argentina","PAHO","Observed",2026,10,3,3,96,226,96,0.02,269,0.05
+"South America","Argentina","PAHO","Observed",2026,11,4,8,104,226,159,0.03,428,0.07
+"South America","Argentina",NA,"Unobserved",2026,12,5,NA,NA,226,1608,0.07,2036,0.14
 "Caribbean","Antigua And Barbuda","WHO","Observed",2025,1,10,0,0,2,53,0.2,238,0.77
 "Caribbean","Antigua And Barbuda","WHO","Observed",2025,2,11,0,0,2,25,0.13,263,0.9
 "Caribbean","Antigua And Barbuda","PAHO","Observed",2025,3,12,2,2,2,17,0.1,280,1
@@ -229,16 +229,16 @@
 "North & Central America","Belize","PAHO","Observed",2025,12,10,200,2797,2933,239,0.06,3149,0.86
 "North & Central America","Belize","PAHO","Observed",2026,1,11,177,177,2933,256,0.08,3405,0.94
 "North & Central America","Belize","PAHO","Observed",2026,2,12,70,247,2933,181,0.06,3586,1
-"North & Central America","Belize","PAHO","Observed",2026,3,1,59,306,631,200,0.07,200,0.07
-"North & Central America","Belize","PAHO","Observed",2026,4,2,11,317,631,142,0.04,342,0.11
-"North & Central America","Belize","Estimates","Unobserved",2026,5,3,158,475,631,177,0.05,520,0.16
-"North & Central America","Belize","Estimates","Unobserved",2026,6,4,194,669,631,235,0.07,754,0.23
-"North & Central America","Belize","Estimates","Unobserved",2026,7,5,276,945,631,329,0.09,1084,0.32
-"North & Central America","Belize","Estimates","Unobserved",2026,8,6,367,1312,631,479,0.13,1562,0.45
-"North & Central America","Belize","Estimates","Unobserved",2026,9,7,364,1676,631,489,0.12,2052,0.57
-"North & Central America","Belize","Estimates","Unobserved",2026,10,8,375,2051,631,484,0.13,2536,0.7
-"North & Central America","Belize","Estimates","Unobserved",2026,11,9,278,2329,631,373,0.09,2910,0.8
-"North & Central America","Belize",NA,"Unobserved",2026,12,10,NA,NA,631,239,0.06,3149,0.86
+"North & Central America","Belize","PAHO","Observed",2026,3,1,59,306,2561,200,0.07,200,0.07
+"North & Central America","Belize","PAHO","Observed",2026,4,2,212,518,2561,142,0.04,342,0.11
+"North & Central America","Belize","PAHO","Observed",2026,5,3,80,598,2561,177,0.05,520,0.16
+"North & Central America","Belize","PAHO","Observed",2026,6,4,126,724,2561,235,0.07,754,0.23
+"North & Central America","Belize","PAHO","Observed",2026,7,5,190,914,2561,329,0.09,1084,0.32
+"North & Central America","Belize","PAHO","Observed",2026,8,6,393,1307,2561,479,0.13,1562,0.45
+"North & Central America","Belize","PAHO","Observed",2026,9,7,394,1701,2561,489,0.12,2052,0.57
+"North & Central America","Belize","PAHO","Observed",2026,10,8,372,2073,2561,484,0.13,2536,0.7
+"North & Central America","Belize","PAHO","Observed",2026,11,9,215,2288,2561,373,0.09,2910,0.8
+"North & Central America","Belize",NA,"Unobserved",2026,12,10,NA,NA,2561,239,0.06,3149,0.86
 "South America","Bolivia","PAHO","Observed",2025,1,6,4204,4204,29022,7163,0.13,13744,0.32
 "South America","Bolivia","PAHO","Observed",2025,2,7,3443,7647,29022,10242,0.17,23986,0.49
 "South America","Bolivia","PAHO","Observed",2025,3,8,5848,13495,29022,10115,0.19,34101,0.68
@@ -246,23 +246,23 @@
 "South America","Bolivia","PAHO","Observed",2025,5,10,5762,23818,29022,3830,0.1,45411,0.94
 "South America","Bolivia","PAHO","Observed",2025,6,11,4063,27881,29022,1395,0.04,46806,0.98
 "South America","Bolivia","PAHO","Observed",2025,7,12,1141,29022,29022,722,0.02,47528,1
-"South America","Bolivia","PAHO","Observed",2025,8,1,841,29863,75020,549,0.02,549,0.02
-"South America","Bolivia","PAHO","Observed",2025,9,2,1167,31030,75020,604,0.02,1153,0.03
-"South America","Bolivia","PAHO","Observed",2025,10,3,1060,32090,75020,950,0.03,2102,0.06
-"South America","Bolivia","PAHO","Observed",2025,11,4,1833,33923,75020,1618,0.05,3720,0.11
-"South America","Bolivia","PAHO","Observed",2025,12,5,4105,38028,75020,2861,0.08,6581,0.19
-"South America","Bolivia","PAHO","Observed",2026,1,6,11329,11329,75020,7163,0.13,13744,0.32
-"South America","Bolivia","PAHO","Observed",2026,2,7,19820,31149,75020,10242,0.17,23986,0.49
-"South America","Bolivia","PAHO","Observed",2026,3,8,14869,46018,75020,10115,0.19,34101,0.68
-"South America","Bolivia","PAHO","Observed",2026,4,9,9579,55597,75020,7479,0.16,41580,0.84
-"South America","Bolivia","PAHO","Observed",2026,5,10,5132,60729,75020,3830,0.1,45411,0.94
-"South America","Bolivia","PAHO","Observed",2026,6,11,4850,65579,75020,1395,0.04,46806,0.98
-"South America","Bolivia","PAHO","Observed",2026,7,12,435,66014,75020,722,0.02,47528,1
-"South America","Bolivia","PAHO","Observed",2026,8,1,1025,67039,79323,549,0.02,549,0.02
-"South America","Bolivia","PAHO","Observed",2026,9,2,1825,68864,79323,604,0.02,1153,0.03
-"South America","Bolivia","PAHO","Observed",2026,10,3,2148,71012,79323,950,0.03,2102,0.06
-"South America","Bolivia","Estimates","Unobserved",2026,11,4,3827,74839,79323,1618,0.05,3720,0.11
-"South America","Bolivia",NA,"Unobserved",2026,12,5,NA,NA,79323,2861,0.08,6581,0.19
+"South America","Bolivia","PAHO","Observed",2025,8,1,841,29863,75187,549,0.02,549,0.02
+"South America","Bolivia","PAHO","Observed",2025,9,2,1167,31030,75187,604,0.02,1153,0.03
+"South America","Bolivia","PAHO","Observed",2025,10,3,1060,32090,75187,950,0.03,2102,0.06
+"South America","Bolivia","PAHO","Observed",2025,11,4,1833,33923,75187,1618,0.05,3720,0.11
+"South America","Bolivia","PAHO","Observed",2025,12,5,4105,38028,75187,2861,0.08,6581,0.19
+"South America","Bolivia","PAHO","Observed",2026,1,6,11329,11329,75187,7163,0.13,13744,0.32
+"South America","Bolivia","PAHO","Observed",2026,2,7,19820,31149,75187,10242,0.17,23986,0.49
+"South America","Bolivia","PAHO","Observed",2026,3,8,14869,46018,75187,10115,0.19,34101,0.68
+"South America","Bolivia","PAHO","Observed",2026,4,9,8166,54184,75187,7479,0.16,41580,0.84
+"South America","Bolivia","PAHO","Observed",2026,5,10,5306,59490,75187,3830,0.1,45411,0.94
+"South America","Bolivia","PAHO","Observed",2026,6,11,5586,65076,75187,1395,0.04,46806,0.98
+"South America","Bolivia","PAHO","Observed",2026,7,12,1105,66181,75187,722,0.02,47528,1
+"South America","Bolivia","PAHO","Observed",2026,8,1,683,66864,68208,549,0.02,549,0.02
+"South America","Bolivia","PAHO","Observed",2026,9,2,1522,68386,68208,604,0.02,1153,0.03
+"South America","Bolivia","PAHO","Observed",2026,10,3,2460,70846,68208,950,0.03,2102,0.06
+"South America","Bolivia","PAHO","Observed",2026,11,4,3112,73958,68208,1618,0.05,3720,0.11
+"South America","Bolivia",NA,"Unobserved",2026,12,5,NA,NA,68208,2861,0.08,6581,0.19
 "South America","Brazil","PAHO","Observed",2025,1,4,462699,462699,3497129,189590,0.09,326023,0.17
 "South America","Brazil","PAHO","Observed",2025,2,5,569042,1031741,3497129,302341,0.13,628364,0.3
 "South America","Brazil","PAHO","Observed",2025,3,6,870968,1902709,3497129,469227,0.19,1097592,0.5
@@ -272,45 +272,45 @@
 "South America","Brazil","PAHO","Observed",2025,7,10,89048,3282388,3497129,63149,0.04,2037890,0.95
 "South America","Brazil","PAHO","Observed",2025,8,11,84833,3367221,3497129,42856,0.03,2080746,0.98
 "South America","Brazil","PAHO","Observed",2025,9,12,129908,3497129,3497129,41821,0.02,2122567,1
-"South America","Brazil","PAHO","Observed",2025,10,1,108107,3605236,1772599,40791,0.02,40791,0.02
-"South America","Brazil","PAHO","Observed",2025,11,2,111429,3716665,1772599,46767,0.03,87559,0.05
-"South America","Brazil","PAHO","Observed",2025,12,3,125977,3842642,1772599,48874,0.03,136433,0.08
-"South America","Brazil","PAHO","Observed",2026,1,4,166859,166859,1772599,189590,0.09,326023,0.17
-"South America","Brazil","PAHO","Observed",2026,2,5,183422,350281,1772599,302341,0.13,628364,0.3
-"South America","Brazil","PAHO","Observed",2026,3,6,282017,632298,1772599,469227,0.19,1097592,0.5
-"South America","Brazil","PAHO","Observed",2026,4,7,207048,839346,1772599,447141,0.21,1544732,0.7
-"South America","Brazil","PAHO","Observed",2026,5,8,158168,997514,1772599,302865,0.15,1847597,0.85
-"South America","Brazil","PAHO","Observed",2026,6,9,133934,1131448,1772599,127143,0.06,1974740,0.91
-"South America","Brazil","PAHO","Observed",2026,7,10,91181,1222629,1772599,63149,0.04,2037890,0.95
-"South America","Brazil","PAHO","Observed",2026,8,11,115276,1337905,1772599,42856,0.03,2080746,0.98
-"South America","Brazil","PAHO","Observed",2026,9,12,89181,1427086,1772599,41821,0.02,2122567,1
-"South America","Brazil","PAHO","Observed",2026,10,1,96100,1523186,3023592,40791,0.02,40791,0.02
-"South America","Brazil","PAHO","Observed",2026,11,2,61866,1585052,3023592,46767,0.03,87559,0.05
-"South America","Brazil",NA,"Unobserved",2026,12,3,NA,NA,3023592,48874,0.03,136433,0.08
+"South America","Brazil","PAHO","Observed",2025,10,1,108107,3605236,1764518,40791,0.02,40791,0.02
+"South America","Brazil","PAHO","Observed",2025,11,2,111429,3716665,1764518,46767,0.03,87559,0.05
+"South America","Brazil","PAHO","Observed",2025,12,3,125985,3842650,1764518,48874,0.03,136433,0.08
+"South America","Brazil","PAHO","Observed",2026,1,4,166872,166872,1764518,189590,0.09,326023,0.17
+"South America","Brazil","PAHO","Observed",2026,2,5,183437,350309,1764518,302341,0.13,628364,0.3
+"South America","Brazil","PAHO","Observed",2026,3,6,282050,632359,1764518,469227,0.19,1097592,0.5
+"South America","Brazil","PAHO","Observed",2026,4,7,208026,840385,1764518,447141,0.21,1544732,0.7
+"South America","Brazil","PAHO","Observed",2026,5,8,158709,999094,1764518,302865,0.15,1847597,0.85
+"South America","Brazil","PAHO","Observed",2026,6,9,130607,1129701,1764518,127143,0.06,1974740,0.91
+"South America","Brazil","PAHO","Observed",2026,7,10,86553,1216254,1764518,63149,0.04,2037890,0.95
+"South America","Brazil","PAHO","Observed",2026,8,11,112759,1329013,1764518,42856,0.03,2080746,0.98
+"South America","Brazil","PAHO","Observed",2026,9,12,89984,1418997,1764518,41821,0.02,2122567,1
+"South America","Brazil","PAHO","Observed",2026,10,1,100480,1519477,4528651,40791,0.02,40791,0.02
+"South America","Brazil","PAHO","Observed",2026,11,2,136117,1655594,4528651,46767,0.03,87559,0.05
+"South America","Brazil",NA,"Unobserved",2026,12,3,NA,NA,4528651,48874,0.03,136433,0.08
 "Caribbean","Barbados","PAHO","Observed",2025,1,10,28,28,56,127,0.14,884,0.85
 "Caribbean","Barbados","PAHO","Observed",2025,2,11,16,44,56,87,0.09,972,0.94
 "Caribbean","Barbados","PAHO","Observed",2025,3,12,12,56,56,58,0.06,1030,1
-"Caribbean","Barbados","PAHO","Observed",2025,4,1,18,74,148,40,0.06,40,0.06
-"Caribbean","Barbados","PAHO","Observed",2025,5,2,10,84,148,40,0.05,80,0.11
-"Caribbean","Barbados","PAHO","Observed",2025,6,3,11,95,148,43,0.06,124,0.17
-"Caribbean","Barbados","PAHO","Observed",2025,7,4,13,108,148,47,0.06,170,0.23
-"Caribbean","Barbados","PAHO","Observed",2025,8,5,11,119,148,71,0.07,242,0.31
-"Caribbean","Barbados","PAHO","Observed",2025,9,6,17,136,148,154,0.12,396,0.43
-"Caribbean","Barbados","PAHO","Observed",2025,10,7,12,148,148,144,0.12,539,0.54
-"Caribbean","Barbados","PAHO","Observed",2025,11,8,24,172,148,114,0.09,653,0.63
-"Caribbean","Barbados","PAHO","Observed",2025,12,9,6,178,148,105,0.08,758,0.71
-"Caribbean","Barbados","PAHO","Observed",2026,1,10,10,10,148,127,0.14,884,0.85
-"Caribbean","Barbados","PAHO","Observed",2026,2,11,9,19,148,87,0.09,972,0.94
-"Caribbean","Barbados","PAHO","Observed",2026,3,12,7,26,148,58,0.06,1030,1
-"Caribbean","Barbados","PAHO","Observed",2026,4,1,9,35,85,40,0.06,40,0.06
-"Caribbean","Barbados","PAHO","Observed",2026,5,2,6,41,85,40,0.05,80,0.11
-"Caribbean","Barbados","PAHO","Observed",2026,6,3,8,49,85,43,0.06,124,0.17
-"Caribbean","Barbados","PAHO","Observed",2026,7,4,10,59,85,47,0.06,170,0.23
-"Caribbean","Barbados","PAHO","Observed",2026,8,5,9,68,85,71,0.07,242,0.31
-"Caribbean","Barbados","PAHO","Observed",2026,9,6,4,72,85,154,0.12,396,0.43
-"Caribbean","Barbados","WHO","Observed",2026,10,7,0,72,85,144,0.12,539,0.54
-"Caribbean","Barbados","Estimates","Unobserved",2026,11,8,14,86,85,114,0.09,653,0.63
-"Caribbean","Barbados",NA,"Unobserved",2026,12,9,NA,NA,85,105,0.08,758,0.71
+"Caribbean","Barbados","PAHO","Observed",2025,4,1,18,74,149,40,0.06,40,0.06
+"Caribbean","Barbados","PAHO","Observed",2025,5,2,10,84,149,40,0.05,80,0.11
+"Caribbean","Barbados","PAHO","Observed",2025,6,3,11,95,149,43,0.06,124,0.17
+"Caribbean","Barbados","PAHO","Observed",2025,7,4,13,108,149,47,0.06,170,0.23
+"Caribbean","Barbados","PAHO","Observed",2025,8,5,11,119,149,71,0.07,242,0.31
+"Caribbean","Barbados","PAHO","Observed",2025,9,6,17,136,149,154,0.12,396,0.43
+"Caribbean","Barbados","PAHO","Observed",2025,10,7,12,148,149,144,0.12,539,0.54
+"Caribbean","Barbados","PAHO","Observed",2025,11,8,24,172,149,114,0.09,653,0.63
+"Caribbean","Barbados","PAHO","Observed",2025,12,9,6,178,149,105,0.08,758,0.71
+"Caribbean","Barbados","PAHO","Observed",2026,1,10,10,10,149,127,0.14,884,0.85
+"Caribbean","Barbados","PAHO","Observed",2026,2,11,10,20,149,87,0.09,972,0.94
+"Caribbean","Barbados","PAHO","Observed",2026,3,12,7,27,149,58,0.06,1030,1
+"Caribbean","Barbados","PAHO","Observed",2026,4,1,9,36,90,40,0.06,40,0.06
+"Caribbean","Barbados","PAHO","Observed",2026,5,2,8,44,90,40,0.05,80,0.11
+"Caribbean","Barbados","PAHO","Observed",2026,6,3,9,53,90,43,0.06,124,0.17
+"Caribbean","Barbados","PAHO","Observed",2026,7,4,4,57,90,47,0.06,170,0.23
+"Caribbean","Barbados","PAHO","Observed",2026,8,5,12,69,90,71,0.07,242,0.31
+"Caribbean","Barbados","PAHO","Observed",2026,9,6,5,74,90,154,0.12,396,0.43
+"Caribbean","Barbados","PAHO","Observed",2026,10,7,6,80,90,144,0.12,539,0.54
+"Caribbean","Barbados","PAHO","Observed",2026,11,8,4,84,90,114,0.09,653,0.63
+"Caribbean","Barbados",NA,"Unobserved",2026,12,9,NA,NA,90,105,0.08,758,0.71
 "South Asia","Bhutan","SEARO","Observed",2025,1,12,2,2,2,58,0.19,857,1
 "South Asia","Bhutan","WHO","Observed",2025,2,1,2,4,87,32,0.03,32,0.03
 "South Asia","Bhutan","SEARO","Observed",2025,3,2,1,5,87,44,0.04,75,0.07
@@ -444,41 +444,41 @@
 "South America","Colombia","PAHO","Observed",2025,11,10,6554,117710,116862,7498,0.08,85830,0.82
 "South America","Colombia","PAHO","Observed",2025,12,11,7409,125119,116862,7023,0.08,92853,0.89
 "South America","Colombia","PAHO","Observed",2026,1,12,11537,11537,116862,9961,0.11,102814,1
-"South America","Colombia","PAHO","Observed",2026,2,1,9292,20829,120517,8925,0.09,8925,0.09
-"South America","Colombia","PAHO","Observed",2026,3,2,10803,31632,120517,9758,0.09,18683,0.17
-"South America","Colombia","PAHO","Observed",2026,4,3,7763,39395,120517,9446,0.09,28129,0.26
-"South America","Colombia","PAHO","Observed",2026,5,4,8948,48343,120517,10349,0.09,38479,0.35
-"South America","Colombia","PAHO","Observed",2026,6,5,10919,59262,120517,9796,0.08,48274,0.44
-"South America","Colombia","PAHO","Observed",2026,7,6,9108,68370,120517,8740,0.08,57014,0.52
-"South America","Colombia","PAHO","Observed",2026,8,7,10934,79304,120517,7105,0.07,64120,0.59
-"South America","Colombia","PAHO","Observed",2026,9,8,9165,88469,120517,7135,0.07,71254,0.66
-"South America","Colombia","PAHO","Observed",2026,10,9,13695,102164,120517,7078,0.08,78332,0.74
-"South America","Colombia","PAHO","Observed",2026,11,10,8075,110239,120517,7498,0.08,85830,0.82
-"South America","Colombia",NA,"Unobserved",2026,12,11,NA,NA,120517,7023,0.08,92853,0.89
+"South America","Colombia","PAHO","Observed",2026,2,1,9292,20829,130626,8925,0.09,8925,0.09
+"South America","Colombia","PAHO","Observed",2026,3,2,10803,31632,130626,9758,0.09,18683,0.17
+"South America","Colombia","PAHO","Observed",2026,4,3,7763,39395,130626,9446,0.09,28129,0.26
+"South America","Colombia","PAHO","Observed",2026,5,4,8948,48343,130626,10349,0.09,38479,0.35
+"South America","Colombia","PAHO","Observed",2026,6,5,10919,59262,130626,9796,0.08,48274,0.44
+"South America","Colombia","PAHO","Observed",2026,7,6,9108,68370,130626,8740,0.08,57014,0.52
+"South America","Colombia","PAHO","Observed",2026,8,7,10934,79304,130626,7105,0.07,64120,0.59
+"South America","Colombia","PAHO","Observed",2026,9,8,9165,88469,130626,7135,0.07,71254,0.66
+"South America","Colombia","PAHO","Observed",2026,10,9,13695,102164,130626,7078,0.08,78332,0.74
+"South America","Colombia","PAHO","Observed",2026,11,10,16354,118518,130626,7498,0.08,85830,0.82
+"South America","Colombia",NA,"Unobserved",2026,12,11,NA,NA,130626,7023,0.08,92853,0.89
 "North & Central America","Costa Rica","PAHO","Observed",2025,1,11,544,544,804,1499,0.07,19970,0.96
 "North & Central America","Costa Rica","PAHO","Observed",2025,2,12,260,804,804,778,0.04,20748,1
-"North & Central America","Costa Rica","PAHO","Observed",2025,3,1,286,1090,5624,676,0.04,676,0.04
-"North & Central America","Costa Rica","PAHO","Observed",2025,4,2,165,1255,5624,635,0.04,1311,0.07
-"North & Central America","Costa Rica","PAHO","Observed",2025,5,3,185,1440,5624,1070,0.06,2381,0.13
-"North & Central America","Costa Rica","PAHO","Observed",2025,6,4,326,1766,5624,1800,0.1,4181,0.23
-"North & Central America","Costa Rica","PAHO","Observed",2025,7,5,492,2258,5624,2505,0.13,6686,0.36
-"North & Central America","Costa Rica","PAHO","Observed",2025,8,6,664,2922,5624,2730,0.13,9416,0.49
-"North & Central America","Costa Rica","PAHO","Observed",2025,9,7,876,3798,5624,2482,0.12,11897,0.6
-"North & Central America","Costa Rica","PAHO","Observed",2025,10,8,740,4538,5624,2608,0.12,14506,0.72
-"North & Central America","Costa Rica","PAHO","Observed",2025,11,9,780,5318,5624,2465,0.1,16971,0.83
-"North & Central America","Costa Rica","PAHO","Observed",2025,12,10,701,6019,5624,1501,0.06,18472,0.89
-"North & Central America","Costa Rica","PAHO","Observed",2026,1,11,259,259,5624,1499,0.07,19970,0.96
-"North & Central America","Costa Rica","PAHO","Observed",2026,2,12,150,409,5624,778,0.04,20748,1
-"North & Central America","Costa Rica","PAHO","Observed",2026,3,1,209,618,9248,676,0.04,676,0.04
-"North & Central America","Costa Rica","PAHO","Observed",2026,4,2,178,796,9248,635,0.04,1311,0.07
-"North & Central America","Costa Rica","PAHO","Observed",2026,5,3,274,1070,9248,1070,0.06,2381,0.13
-"North & Central America","Costa Rica","PAHO","Observed",2026,6,4,715,1785,9248,1800,0.1,4181,0.23
-"North & Central America","Costa Rica","PAHO","Observed",2026,7,5,1025,2810,9248,2505,0.13,6686,0.36
-"North & Central America","Costa Rica","PAHO","Observed",2026,8,6,1364,4174,9248,2730,0.13,9416,0.49
-"North & Central America","Costa Rica","PAHO","Observed",2026,9,7,1119,5293,9248,2482,0.12,11897,0.6
-"North & Central America","Costa Rica","PAHO","Observed",2026,10,8,1539,6832,9248,2608,0.12,14506,0.72
-"North & Central America","Costa Rica","PAHO","Observed",2026,11,9,1238,8070,9248,2465,0.1,16971,0.83
-"North & Central America","Costa Rica",NA,"Unobserved",2026,12,10,NA,NA,9248,1501,0.06,18472,0.89
+"North & Central America","Costa Rica","PAHO","Observed",2025,3,1,286,1090,5621,676,0.04,676,0.04
+"North & Central America","Costa Rica","PAHO","Observed",2025,4,2,165,1255,5621,635,0.04,1311,0.07
+"North & Central America","Costa Rica","PAHO","Observed",2025,5,3,185,1440,5621,1070,0.06,2381,0.13
+"North & Central America","Costa Rica","PAHO","Observed",2025,6,4,326,1766,5621,1800,0.1,4181,0.23
+"North & Central America","Costa Rica","PAHO","Observed",2025,7,5,492,2258,5621,2505,0.13,6686,0.36
+"North & Central America","Costa Rica","PAHO","Observed",2025,8,6,664,2922,5621,2730,0.13,9416,0.49
+"North & Central America","Costa Rica","PAHO","Observed",2025,9,7,876,3798,5621,2482,0.12,11897,0.6
+"North & Central America","Costa Rica","PAHO","Observed",2025,10,8,740,4538,5621,2608,0.12,14506,0.72
+"North & Central America","Costa Rica","PAHO","Observed",2025,11,9,780,5318,5621,2465,0.1,16971,0.83
+"North & Central America","Costa Rica","PAHO","Observed",2025,12,10,701,6019,5621,1501,0.06,18472,0.89
+"North & Central America","Costa Rica","PAHO","Observed",2026,1,11,256,256,5621,1499,0.07,19970,0.96
+"North & Central America","Costa Rica","PAHO","Observed",2026,2,12,150,406,5621,778,0.04,20748,1
+"North & Central America","Costa Rica","PAHO","Observed",2026,3,1,202,608,10387,676,0.04,676,0.04
+"North & Central America","Costa Rica","PAHO","Observed",2026,4,2,167,775,10387,635,0.04,1311,0.07
+"North & Central America","Costa Rica","PAHO","Observed",2026,5,3,280,1055,10387,1070,0.06,2381,0.13
+"North & Central America","Costa Rica","PAHO","Observed",2026,6,4,737,1792,10387,1800,0.1,4181,0.23
+"North & Central America","Costa Rica","PAHO","Observed",2026,7,5,1016,2808,10387,2505,0.13,6686,0.36
+"North & Central America","Costa Rica","PAHO","Observed",2026,8,6,1366,4174,10387,2730,0.13,9416,0.49
+"North & Central America","Costa Rica","PAHO","Observed",2026,9,7,1136,5310,10387,2482,0.12,11897,0.6
+"North & Central America","Costa Rica","PAHO","Observed",2026,10,8,1486,6796,10387,2608,0.12,14506,0.72
+"North & Central America","Costa Rica","PAHO","Observed",2026,11,9,2215,9011,10387,2465,0.1,16971,0.83
+"North & Central America","Costa Rica",NA,"Unobserved",2026,12,10,NA,NA,10387,1501,0.06,18472,0.89
 "Caribbean","Cuba","Estimates","Unobserved",2025,1,10,2933,2933,NA,166,0.09,1730,0.9
 "Caribbean","Cuba","Estimates","Unobserved",2025,2,11,1763,4696,NA,100,0.06,1830,0.95
 "Caribbean","Cuba","Estimates","Unobserved",2025,3,12,1558,6254,NA,88,0.05,1919,1
@@ -541,16 +541,16 @@
 "Caribbean","Dominican Republic","PAHO","Observed",2025,12,10,143,2011,1861,867,0.08,8143,0.87
 "Caribbean","Dominican Republic","PAHO","Observed",2026,1,11,132,132,1861,772,0.08,8914,0.94
 "Caribbean","Dominican Republic","PAHO","Observed",2026,2,12,85,217,1861,430,0.06,9345,1
-"Caribbean","Dominican Republic","PAHO","Observed",2026,3,1,103,320,2467,446,0.08,446,0.08
-"Caribbean","Dominican Republic","PAHO","Observed",2026,4,2,93,413,2467,367,0.06,813,0.15
-"Caribbean","Dominican Republic","PAHO","Observed",2026,5,3,135,548,2467,409,0.06,1222,0.21
-"Caribbean","Dominican Republic","PAHO","Observed",2026,6,4,165,713,2467,523,0.07,1746,0.28
-"Caribbean","Dominican Republic","PAHO","Observed",2026,7,5,145,858,2467,701,0.08,2446,0.36
-"Caribbean","Dominican Republic","PAHO","Observed",2026,8,6,187,1045,2467,905,0.08,3352,0.44
-"Caribbean","Dominican Republic","PAHO","Observed",2026,9,7,209,1254,2467,1326,0.11,4678,0.55
-"Caribbean","Dominican Republic","PAHO","Observed",2026,10,8,547,1801,2467,1606,0.13,6284,0.68
-"Caribbean","Dominican Republic","PAHO","Observed",2026,11,9,356,2157,2467,993,0.11,7276,0.79
-"Caribbean","Dominican Republic",NA,"Unobserved",2026,12,10,NA,NA,2467,867,0.08,8143,0.87
+"Caribbean","Dominican Republic","PAHO","Observed",2026,3,1,103,320,2718,446,0.08,446,0.08
+"Caribbean","Dominican Republic","PAHO","Observed",2026,4,2,93,413,2718,367,0.06,813,0.15
+"Caribbean","Dominican Republic","PAHO","Observed",2026,5,3,135,548,2718,409,0.06,1222,0.21
+"Caribbean","Dominican Republic","PAHO","Observed",2026,6,4,165,713,2718,523,0.07,1746,0.28
+"Caribbean","Dominican Republic","PAHO","Observed",2026,7,5,145,858,2718,701,0.08,2446,0.36
+"Caribbean","Dominican Republic","PAHO","Observed",2026,8,6,187,1045,2718,905,0.08,3352,0.44
+"Caribbean","Dominican Republic","PAHO","Observed",2026,9,7,209,1254,2718,1326,0.11,4678,0.55
+"Caribbean","Dominican Republic","PAHO","Observed",2026,10,8,547,1801,2718,1606,0.13,6284,0.68
+"Caribbean","Dominican Republic","PAHO","Observed",2026,11,9,554,2355,2718,993,0.11,7276,0.79
+"Caribbean","Dominican Republic",NA,"Unobserved",2026,12,10,NA,NA,2718,867,0.08,8143,0.87
 "South America","Ecuador","PAHO","Observed",2025,1,3,4513,4513,35775,1503,0.08,3443,0.17
 "South America","Ecuador","PAHO","Observed",2025,2,4,4122,8635,35775,1804,0.09,5246,0.26
 "South America","Ecuador","PAHO","Observed",2025,3,5,5770,14405,35775,2656,0.12,7902,0.38
@@ -566,15 +566,15 @@
 "South America","Ecuador","PAHO","Observed",2026,1,3,1788,1788,48615,1503,0.08,3443,0.17
 "South America","Ecuador","PAHO","Observed",2026,2,4,2117,3905,48615,1804,0.09,5246,0.26
 "South America","Ecuador","PAHO","Observed",2026,3,5,4073,7978,48615,2656,0.12,7902,0.38
-"South America","Ecuador","PAHO","Observed",2026,4,6,4128,12106,48615,2919,0.12,10821,0.5
-"South America","Ecuador","PAHO","Observed",2026,5,7,4455,16561,48615,3359,0.14,14180,0.64
-"South America","Ecuador","PAHO","Observed",2026,6,8,5657,22218,48615,2650,0.11,16830,0.75
-"South America","Ecuador","PAHO","Observed",2026,7,9,5218,27436,48615,2099,0.09,18928,0.84
-"South America","Ecuador","PAHO","Observed",2026,8,10,6646,34082,48615,1360,0.06,20288,0.9
-"South America","Ecuador","PAHO","Observed",2026,9,11,6007,40089,48615,1291,0.05,21579,0.95
-"South America","Ecuador","PAHO","Observed",2026,10,12,6381,46470,48615,1201,0.05,22780,1
-"South America","Ecuador","PAHO","Observed",2026,11,1,5697,52167,142228,803,0.04,803,0.04
-"South America","Ecuador",NA,"Unobserved",2026,12,2,NA,NA,142228,1136,0.06,1939,0.1
+"South America","Ecuador","PAHO","Observed",2026,4,6,4129,12107,48615,2919,0.12,10821,0.5
+"South America","Ecuador","PAHO","Observed",2026,5,7,4457,16564,48615,3359,0.14,14180,0.64
+"South America","Ecuador","PAHO","Observed",2026,6,8,5663,22227,48615,2650,0.11,16830,0.75
+"South America","Ecuador","PAHO","Observed",2026,7,9,5212,27439,48615,2099,0.09,18928,0.84
+"South America","Ecuador","PAHO","Observed",2026,8,10,6644,34083,48615,1360,0.06,20288,0.9
+"South America","Ecuador","PAHO","Observed",2026,9,11,6007,40090,48615,1291,0.05,21579,0.95
+"South America","Ecuador","PAHO","Observed",2026,10,12,6380,46470,48615,1201,0.05,22780,1
+"South America","Ecuador","PAHO","Observed",2026,11,1,7927,54397,197901,803,0.04,803,0.04
+"South America","Ecuador",NA,"Unobserved",2026,12,2,NA,NA,197901,1136,0.06,1939,0.1
 "Sub-Saharan Africa","Eritrea","Estimates","Unobserved",2025,1,7,6,6,76,948,0.08,7528,0.62
 "Sub-Saharan Africa","Eritrea","WHO","Observed",2025,2,8,18,24,76,1103,0.09,8632,0.71
 "Sub-Saharan Africa","Eritrea","Estimates","Unobserved",2025,3,9,6,30,76,1037,0.08,9669,0.79
@@ -709,16 +709,16 @@
 "Caribbean","Grenada","PAHO","Observed",2025,12,10,41,217,216,13,0.05,251,0.87
 "Caribbean","Grenada","PAHO","Observed",2026,1,11,19,19,216,17,0.08,267,0.95
 "Caribbean","Grenada","PAHO","Observed",2026,2,12,12,31,216,13,0.05,281,1
-"Caribbean","Grenada","PAHO","Observed",2026,3,1,18,49,329,15,0.08,15,0.08
-"Caribbean","Grenada","PAHO","Observed",2026,4,2,11,60,329,16,0.08,30,0.16
-"Caribbean","Grenada","PAHO","Observed",2026,5,3,20,80,329,30,0.09,60,0.26
-"Caribbean","Grenada","PAHO","Observed",2026,6,4,13,93,329,25,0.07,85,0.33
-"Caribbean","Grenada","PAHO","Observed",2026,7,5,12,105,329,28,0.09,112,0.42
-"Caribbean","Grenada","PAHO","Observed",2026,8,6,83,188,329,39,0.12,152,0.54
-"Caribbean","Grenada","PAHO","Observed",2026,9,7,46,234,329,46,0.14,198,0.67
-"Caribbean","Grenada","PAHO","Observed",2026,10,8,45,279,329,26,0.09,224,0.77
-"Caribbean","Grenada","PAHO","Observed",2026,11,9,22,301,329,14,0.05,238,0.82
-"Caribbean","Grenada",NA,"Unobserved",2026,12,10,NA,NA,329,13,0.05,251,0.87
+"Caribbean","Grenada","PAHO","Observed",2026,3,1,18,49,352,15,0.08,15,0.08
+"Caribbean","Grenada","PAHO","Observed",2026,4,2,11,60,352,16,0.08,30,0.16
+"Caribbean","Grenada","PAHO","Observed",2026,5,3,20,80,352,30,0.09,60,0.26
+"Caribbean","Grenada","PAHO","Observed",2026,6,4,13,93,352,25,0.07,85,0.33
+"Caribbean","Grenada","PAHO","Observed",2026,7,5,12,105,352,28,0.09,112,0.42
+"Caribbean","Grenada","PAHO","Observed",2026,8,6,83,188,352,39,0.12,152,0.54
+"Caribbean","Grenada","PAHO","Observed",2026,9,7,46,234,352,46,0.14,198,0.67
+"Caribbean","Grenada","PAHO","Observed",2026,10,8,45,279,352,26,0.09,224,0.77
+"Caribbean","Grenada","PAHO","Observed",2026,11,9,41,320,352,14,0.05,238,0.82
+"Caribbean","Grenada",NA,"Unobserved",2026,12,10,NA,NA,352,13,0.05,251,0.87
 "North & Central America","Guatemala","PAHO","Observed",2025,1,12,4342,4342,4342,1368,0.06,29910,1
 "North & Central America","Guatemala","PAHO","Observed",2025,2,1,3502,7844,46611,994,0.06,994,0.06
 "North & Central America","Guatemala","PAHO","Observed",2025,3,2,5449,13293,46611,1094,0.05,2088,0.11
@@ -732,17 +732,17 @@
 "North & Central America","Guatemala","PAHO","Observed",2025,11,10,2728,46027,46611,2620,0.09,27230,0.88
 "North & Central America","Guatemala","PAHO","Observed",2025,12,11,2251,48278,46611,1312,0.05,28543,0.94
 "North & Central America","Guatemala","PAHO","Observed",2026,1,12,2675,2675,46611,1368,0.06,29910,1
-"North & Central America","Guatemala","PAHO","Observed",2026,2,1,2926,5601,45718,994,0.06,994,0.06
-"North & Central America","Guatemala","PAHO","Observed",2026,3,2,3789,9390,45718,1094,0.05,2088,0.11
-"North & Central America","Guatemala","PAHO","Observed",2026,4,3,4210,13600,45718,1134,0.05,3222,0.16
-"North & Central America","Guatemala","PAHO","Observed",2026,5,4,5158,18758,45718,1699,0.07,4922,0.22
-"North & Central America","Guatemala","PAHO","Observed",2026,6,5,7505,26263,45718,3102,0.1,8024,0.32
-"North & Central America","Guatemala","PAHO","Observed",2026,7,6,3310,29573,45718,3470,0.11,11494,0.43
-"North & Central America","Guatemala","PAHO","Observed",2026,8,7,3826,33399,45718,4219,0.13,15713,0.56
-"North & Central America","Guatemala","PAHO","Observed",2026,9,8,492,33891,45718,4947,0.12,20660,0.68
-"North & Central America","Guatemala","Estimates","Unobserved",2026,10,9,5393,39284,45718,3950,0.12,24610,0.8
-"North & Central America","Guatemala","Estimates","Unobserved",2026,11,10,4023,43307,45718,2620,0.09,27230,0.88
-"North & Central America","Guatemala",NA,"Unobserved",2026,12,11,NA,NA,45718,1312,0.05,28543,0.94
+"North & Central America","Guatemala","PAHO","Observed",2026,2,1,2927,5602,46104,994,0.06,994,0.06
+"North & Central America","Guatemala","PAHO","Observed",2026,3,2,3788,9390,46104,1094,0.05,2088,0.11
+"North & Central America","Guatemala","PAHO","Observed",2026,4,3,3287,12677,46104,1134,0.05,3222,0.16
+"North & Central America","Guatemala","PAHO","Observed",2026,5,4,5182,17859,46104,1699,0.07,4922,0.22
+"North & Central America","Guatemala","PAHO","Observed",2026,6,5,7857,25716,46104,3102,0.1,8024,0.32
+"North & Central America","Guatemala","PAHO","Observed",2026,7,6,4357,30073,46104,3470,0.11,11494,0.43
+"North & Central America","Guatemala","PAHO","Observed",2026,8,7,3540,33613,46104,4219,0.13,15713,0.56
+"North & Central America","Guatemala","PAHO","Observed",2026,9,8,5124,38737,46104,4947,0.12,20660,0.68
+"North & Central America","Guatemala","PAHO","Observed",2026,10,9,4242,42979,46104,3950,0.12,24610,0.8
+"North & Central America","Guatemala","PAHO","Observed",2026,11,10,489,43468,46104,2620,0.09,27230,0.88
+"North & Central America","Guatemala",NA,"Unobserved",2026,12,11,NA,NA,46104,1312,0.05,28543,0.94
 "South America","French Guiana","Estimates","Unobserved",2025,1,4,34,34,279,634,0.12,1245,0.39
 "South America","French Guiana","Estimates","Unobserved",2025,2,5,37,71,279,618,0.13,1863,0.53
 "South America","French Guiana","Estimates","Unobserved",2025,3,6,23,94,279,445,0.08,2308,0.61
@@ -767,30 +767,30 @@
 "South America","French Guiana","WHO","Observed",2026,10,1,0,12,0,164,0.08,164,0.08
 "South America","French Guiana","Estimates","Unobserved",2026,11,2,5,17,0,252,0.11,416,0.19
 "South America","French Guiana",NA,"Unobserved",2026,12,3,NA,NA,0,195,0.08,611,0.27
-"South America","Guyana","PAHO","Observed",2025,1,1,5033,5033,71873,760,0.09,760,0.09
-"South America","Guyana","PAHO","Observed",2025,2,2,4229,9262,71873,741,0.07,1501,0.16
-"South America","Guyana","PAHO","Observed",2025,3,3,6799,16061,71873,837,0.07,2338,0.23
-"South America","Guyana","PAHO","Observed",2025,4,4,3800,19861,71873,812,0.07,3150,0.3
-"South America","Guyana","PAHO","Observed",2025,5,5,8305,28166,71873,1122,0.09,4272,0.39
-"South America","Guyana","PAHO","Observed",2025,6,6,10602,38768,71873,1377,0.09,5649,0.48
-"South America","Guyana","PAHO","Observed",2025,7,7,5363,44131,71873,1325,0.12,6973,0.6
-"South America","Guyana","PAHO","Observed",2025,8,8,4582,48713,71873,982,0.09,7955,0.69
-"South America","Guyana","PAHO","Observed",2025,9,9,6071,54784,71873,971,0.09,8926,0.77
-"South America","Guyana","PAHO","Observed",2025,10,10,5059,59843,71873,972,0.09,9898,0.86
-"South America","Guyana","PAHO","Observed",2025,11,11,5893,65736,71873,829,0.08,10727,0.94
-"South America","Guyana","PAHO","Observed",2025,12,12,6137,71873,71873,619,0.06,11346,1
-"South America","Guyana","PAHO","Observed",2026,1,1,11962,11962,94564,760,0.09,760,0.09
-"South America","Guyana","PAHO","Observed",2026,2,2,7682,19644,94564,741,0.07,1501,0.16
-"South America","Guyana","PAHO","Observed",2026,3,3,8000,27644,94564,837,0.07,2338,0.23
-"South America","Guyana","PAHO","Observed",2026,4,4,7290,34934,94564,812,0.07,3150,0.3
-"South America","Guyana","PAHO","Observed",2026,5,5,7670,42604,94564,1122,0.09,4272,0.39
-"South America","Guyana","PAHO","Observed",2026,6,6,10640,53244,94564,1377,0.09,5649,0.48
-"South America","Guyana","PAHO","Observed",2026,7,7,8237,61481,94564,1325,0.12,6973,0.6
-"South America","Guyana","PAHO","Observed",2026,8,8,8262,69743,94564,982,0.09,7955,0.69
-"South America","Guyana","PAHO","Observed",2026,9,9,6647,76390,94564,971,0.09,8926,0.77
-"South America","Guyana","PAHO","Observed",2026,10,10,11464,87854,94564,972,0.09,9898,0.86
-"South America","Guyana","PAHO","Observed",2026,11,11,734,88588,94564,829,0.08,10727,0.94
-"South America","Guyana",NA,"Unobserved",2026,12,12,NA,NA,94564,619,0.06,11346,1
+"South America","Guyana","PAHO","Observed",2025,1,1,5033,5033,70056,760,0.09,760,0.09
+"South America","Guyana","PAHO","Observed",2025,2,2,4229,9262,70056,741,0.07,1501,0.16
+"South America","Guyana","PAHO","Observed",2025,3,3,6799,16061,70056,837,0.07,2338,0.23
+"South America","Guyana","PAHO","Observed",2025,4,4,3800,19861,70056,812,0.07,3150,0.3
+"South America","Guyana","PAHO","Observed",2025,5,5,8305,28166,70056,1122,0.09,4272,0.39
+"South America","Guyana","PAHO","Observed",2025,6,6,10602,38768,70056,1377,0.09,5649,0.48
+"South America","Guyana","PAHO","Observed",2025,7,7,5363,44131,70056,1325,0.12,6973,0.6
+"South America","Guyana","PAHO","Observed",2025,8,8,4582,48713,70056,982,0.09,7955,0.69
+"South America","Guyana","PAHO","Observed",2025,9,9,6071,54784,70056,971,0.09,8926,0.77
+"South America","Guyana","PAHO","Observed",2025,10,10,5059,59843,70056,972,0.09,9898,0.86
+"South America","Guyana","PAHO","Observed",2025,11,11,5893,65736,70056,829,0.08,10727,0.94
+"South America","Guyana","PAHO","Observed",2025,12,12,4320,70056,70056,619,0.06,11346,1
+"South America","Guyana","PAHO","Observed",2026,1,1,11955,11955,93954,760,0.09,760,0.09
+"South America","Guyana","PAHO","Observed",2026,2,2,7753,19708,93954,741,0.07,1501,0.16
+"South America","Guyana","PAHO","Observed",2026,3,3,8004,27712,93954,837,0.07,2338,0.23
+"South America","Guyana","PAHO","Observed",2026,4,4,6662,34374,93954,812,0.07,3150,0.3
+"South America","Guyana","PAHO","Observed",2026,5,5,8141,42515,93954,1122,0.09,4272,0.39
+"South America","Guyana","PAHO","Observed",2026,6,6,11057,53572,93954,1377,0.09,5649,0.48
+"South America","Guyana","PAHO","Observed",2026,7,7,7107,60679,93954,1325,0.12,6973,0.6
+"South America","Guyana","PAHO","Observed",2026,8,8,8318,68997,93954,982,0.09,7955,0.69
+"South America","Guyana","PAHO","Observed",2026,9,9,6499,75496,93954,971,0.09,8926,0.77
+"South America","Guyana","PAHO","Observed",2026,10,10,11262,86758,93954,972,0.09,9898,0.86
+"South America","Guyana","PAHO","Observed",2026,11,11,1258,88016,93954,829,0.08,10727,0.94
+"South America","Guyana",NA,"Unobserved",2026,12,12,NA,NA,93954,619,0.06,11346,1
 "North & Central America","Honduras","PAHO","Observed",2025,1,12,1434,1434,1434,1926,0.07,42261,1
 "North & Central America","Honduras","PAHO","Observed",2025,2,1,1274,2708,16985,1621,0.06,1621,0.06
 "North & Central America","Honduras","PAHO","Observed",2025,3,2,2134,4842,16985,1757,0.05,3377,0.11
@@ -804,17 +804,17 @@
 "North & Central America","Honduras","PAHO","Observed",2025,11,10,1235,16095,16985,3166,0.09,38272,0.87
 "North & Central America","Honduras","PAHO","Observed",2025,12,11,1273,17368,16985,2062,0.06,40334,0.93
 "North & Central America","Honduras","PAHO","Observed",2026,1,12,1051,1051,16985,1926,0.07,42261,1
-"North & Central America","Honduras","PAHO","Observed",2026,2,1,660,1711,16027,1621,0.06,1621,0.06
-"North & Central America","Honduras","PAHO","Observed",2026,3,2,714,2425,16027,1757,0.05,3377,0.11
-"North & Central America","Honduras","PAHO","Observed",2026,4,3,769,3194,16027,1902,0.06,5279,0.17
-"North & Central America","Honduras","PAHO","Observed",2026,5,4,820,4014,16027,2804,0.08,8083,0.25
-"North & Central America","Honduras","PAHO","Observed",2026,6,5,1529,5543,16027,5877,0.12,13960,0.37
-"North & Central America","Honduras","PAHO","Observed",2026,7,6,1662,7205,16027,6463,0.12,20423,0.49
-"North & Central America","Honduras","PAHO","Observed",2026,8,7,2204,9409,16027,6207,0.11,26630,0.59
-"North & Central America","Honduras","PAHO","Observed",2026,9,8,1610,11019,16027,4658,0.09,31287,0.68
-"North & Central America","Honduras","PAHO","Observed",2026,10,9,2526,13545,16027,3819,0.1,35106,0.78
-"North & Central America","Honduras","Estimates","Unobserved",2026,11,10,1459,15004,16027,3166,0.09,38272,0.87
-"North & Central America","Honduras",NA,"Unobserved",2026,12,11,NA,NA,16027,2062,0.06,40334,0.93
+"North & Central America","Honduras","PAHO","Observed",2026,2,1,660,1711,16584,1621,0.06,1621,0.06
+"North & Central America","Honduras","PAHO","Observed",2026,3,2,714,2425,16584,1757,0.05,3377,0.11
+"North & Central America","Honduras","PAHO","Observed",2026,4,3,769,3194,16584,1902,0.06,5279,0.17
+"North & Central America","Honduras","PAHO","Observed",2026,5,4,820,4014,16584,2804,0.08,8083,0.25
+"North & Central America","Honduras","PAHO","Observed",2026,6,5,1529,5543,16584,5877,0.12,13960,0.37
+"North & Central America","Honduras","PAHO","Observed",2026,7,6,1662,7205,16584,6463,0.12,20423,0.49
+"North & Central America","Honduras","PAHO","Observed",2026,8,7,2204,9409,16584,6207,0.11,26630,0.59
+"North & Central America","Honduras","PAHO","Observed",2026,9,8,1611,11020,16584,4658,0.09,31287,0.68
+"North & Central America","Honduras","PAHO","Observed",2026,10,9,2527,13547,16584,3819,0.1,35106,0.78
+"North & Central America","Honduras","PAHO","Observed",2026,11,10,1857,15404,16584,3166,0.09,38272,0.87
+"North & Central America","Honduras",NA,"Unobserved",2026,12,11,NA,NA,16584,2062,0.06,40334,0.93
 "South Asia","India","SEARO","Observed",2025,1,10,4700,4700,12023,7456,0.07,116400,0.91
 "South Asia","India","SEARO","Observed",2025,2,11,3806,8506,12023,5046,0.05,121446,0.96
 "South Asia","India","SEARO","Observed",2025,3,12,3517,12023,12023,4167,0.04,125613,1
@@ -855,14 +855,14 @@
 "Caribbean","Jamaica","PAHO","Observed",2026,2,10,18,62,540,154,0.08,1881,0.9
 "Caribbean","Jamaica","PAHO","Observed",2026,3,11,16,78,540,84,0.05,1965,0.96
 "Caribbean","Jamaica","PAHO","Observed",2026,4,12,25,103,540,42,0.04,2006,1
-"Caribbean","Jamaica","PAHO","Observed",2026,5,1,11,114,308,60,0.05,60,0.05
-"Caribbean","Jamaica","PAHO","Observed",2026,6,2,20,134,308,69,0.06,129,0.11
-"Caribbean","Jamaica","PAHO","Observed",2026,7,3,11,145,308,105,0.07,234,0.19
-"Caribbean","Jamaica","PAHO","Observed",2026,8,4,39,184,308,88,0.05,322,0.23
-"Caribbean","Jamaica","PAHO","Observed",2026,9,5,8,192,308,263,0.11,585,0.34
-"Caribbean","Jamaica","PAHO","Observed",2026,10,6,46,238,308,252,0.1,837,0.44
-"Caribbean","Jamaica","Estimates","Unobserved",2026,11,7,64,302,308,351,0.12,1188,0.56
-"Caribbean","Jamaica",NA,"Unobserved",2026,12,8,NA,NA,308,322,0.18,1510,0.74
+"Caribbean","Jamaica","PAHO","Observed",2026,5,1,11,114,270,60,0.05,60,0.05
+"Caribbean","Jamaica","PAHO","Observed",2026,6,2,20,134,270,69,0.06,129,0.11
+"Caribbean","Jamaica","PAHO","Observed",2026,7,3,11,145,270,105,0.07,234,0.19
+"Caribbean","Jamaica","PAHO","Observed",2026,8,4,39,184,270,88,0.05,322,0.23
+"Caribbean","Jamaica","PAHO","Observed",2026,9,5,8,192,270,263,0.11,585,0.34
+"Caribbean","Jamaica","PAHO","Observed",2026,10,6,46,238,270,252,0.1,837,0.44
+"Caribbean","Jamaica","PAHO","Observed",2026,11,7,15,253,270,351,0.12,1188,0.56
+"Caribbean","Jamaica",NA,"Unobserved",2026,12,8,NA,NA,270,322,0.18,1510,0.74
 "Sub-Saharan Africa","Kenya","WHO","Observed",2025,1,10,855,855,1612,56,0.11,552,0.86
 "Sub-Saharan Africa","Kenya","WHO","Observed",2025,2,11,673,1528,1612,45,0.09,597,0.95
 "Sub-Saharan Africa","Kenya","Estimates","Unobserved",2025,3,12,84,1612,1612,28,0.05,624,1
@@ -1019,18 +1019,18 @@
 "South Asia","Sri Lanka","SEARO","Observed",2025,10,10,2717,41757,51463,3329,0.06,49445,0.82
 "South Asia","Sri Lanka","SEARO","Observed",2025,11,11,3806,45563,51463,4283,0.07,53727,0.9
 "South Asia","Sri Lanka","SEARO","Observed",2025,12,12,5900,51463,51463,5614,0.1,59341,1
-"South Asia","Sri Lanka","SEARO","Observed",2026,1,1,7868,7868,129041,7110,0.14,7110,0.14
-"South Asia","Sri Lanka","SEARO","Observed",2026,2,2,5724,13592,129041,4351,0.08,11461,0.22
-"South Asia","Sri Lanka","SEARO","Observed",2026,3,3,6016,19608,129041,3603,0.06,15063,0.28
-"South Asia","Sri Lanka","SEARO","Observed",2026,4,4,5662,25270,129041,3846,0.06,18909,0.34
-"South Asia","Sri Lanka","SEARO","Observed",2026,5,5,8602,33872,129041,4486,0.07,23395,0.41
-"South Asia","Sri Lanka","SEARO","Observed",2026,6,6,21545,55417,129041,6262,0.1,29657,0.51
-"South Asia","Sri Lanka","SEARO","Observed",2026,7,7,29973,85390,129041,8732,0.13,38389,0.64
-"South Asia","Sri Lanka","SEARO","Observed",2026,8,8,10155,95545,129041,4761,0.08,43149,0.71
-"South Asia","Sri Lanka","SEARO","Observed",2026,9,9,5227,100772,129041,2966,0.05,46115,0.77
-"South Asia","Sri Lanka","SEARO","Observed",2026,10,10,5536,106308,129041,3329,0.06,49445,0.82
-"South Asia","Sri Lanka","Estimates","Unobserved",2026,11,11,9479,115787,129041,4283,0.07,53727,0.9
-"South Asia","Sri Lanka","SEARO","Unobserved",2026,12,12,NA,NA,129041,5614,0.1,59341,1
+"South Asia","Sri Lanka","SEARO","Observed",2026,1,1,7868,7868,128080,7110,0.14,7110,0.14
+"South Asia","Sri Lanka","SEARO","Observed",2026,2,2,5724,13592,128080,4351,0.08,11461,0.22
+"South Asia","Sri Lanka","SEARO","Observed",2026,3,3,6016,19608,128080,3603,0.06,15063,0.28
+"South Asia","Sri Lanka","SEARO","Observed",2026,4,4,5662,25270,128080,3846,0.06,18909,0.34
+"South Asia","Sri Lanka","SEARO","Observed",2026,5,5,8602,33872,128080,4486,0.07,23395,0.41
+"South Asia","Sri Lanka","SEARO","Observed",2026,6,6,21545,55417,128080,6262,0.1,29657,0.51
+"South Asia","Sri Lanka","SEARO","Observed",2026,7,7,29973,85390,128080,8732,0.13,38389,0.64
+"South Asia","Sri Lanka","SEARO","Observed",2026,8,8,10155,95545,128080,4761,0.08,43149,0.71
+"South Asia","Sri Lanka","SEARO","Observed",2026,9,9,5227,100772,128080,2966,0.05,46115,0.77
+"South Asia","Sri Lanka","SEARO","Observed",2026,10,10,5536,106308,128080,3329,0.06,49445,0.82
+"South Asia","Sri Lanka","SEARO","Observed",2026,11,11,8616,114924,128080,4283,0.07,53727,0.9
+"South Asia","Sri Lanka","SEARO","Unobserved",2026,12,12,NA,NA,128080,5614,0.1,59341,1
 "Caribbean","Saint Martin","PAHO","Observed",2025,1,9,53,53,120,108,0.14,582,0.76
 "Caribbean","Saint Martin","PAHO","Observed",2025,2,10,17,70,120,88,0.11,670,0.87
 "Caribbean","Saint Martin","PAHO","Observed",2025,3,11,18,88,120,51,0.06,721,0.93
@@ -1093,16 +1093,16 @@
 "North & Central America","Mexico","PAHO","Observed",2025,12,10,7377,145251,136912,8663,0.05,154230,0.93
 "North & Central America","Mexico","PAHO","Observed",2026,1,11,6229,6229,136912,5409,0.04,159639,0.97
 "North & Central America","Mexico","PAHO","Observed",2026,2,12,4844,11073,136912,4676,0.03,164315,1
-"North & Central America","Mexico","PAHO","Observed",2026,3,1,4934,16007,89926,4642,0.03,4642,0.03
-"North & Central America","Mexico","PAHO","Observed",2026,4,2,4590,20597,89926,4310,0.03,8952,0.06
-"North & Central America","Mexico","PAHO","Observed",2026,5,3,4969,25566,89926,5958,0.04,14910,0.1
-"North & Central America","Mexico","PAHO","Observed",2026,6,4,8790,34356,89926,10194,0.06,25104,0.16
-"North & Central America","Mexico","PAHO","Observed",2026,7,5,6995,41351,89926,13924,0.09,39029,0.25
-"North & Central America","Mexico","PAHO","Observed",2026,8,6,10364,51715,89926,21104,0.12,60132,0.37
-"North & Central America","Mexico","PAHO","Observed",2026,9,7,12070,63785,89926,31471,0.17,91603,0.54
-"North & Central America","Mexico","PAHO","Observed",2026,10,8,15083,78868,89926,33002,0.2,124605,0.75
-"North & Central America","Mexico","PAHO","Observed",2026,11,9,11353,90221,89926,20962,0.13,145567,0.88
-"North & Central America","Mexico",NA,"Unobserved",2026,12,10,NA,NA,89926,8663,0.05,154230,0.93
+"North & Central America","Mexico","PAHO","Observed",2026,3,1,4934,16007,95484,4642,0.03,4642,0.03
+"North & Central America","Mexico","PAHO","Observed",2026,4,2,4594,20601,95484,4310,0.03,8952,0.06
+"North & Central America","Mexico","PAHO","Observed",2026,5,3,4969,25570,95484,5958,0.04,14910,0.1
+"North & Central America","Mexico","PAHO","Observed",2026,6,4,8790,34360,95484,10194,0.06,25104,0.16
+"North & Central America","Mexico","PAHO","Observed",2026,7,5,6992,41352,95484,13924,0.09,39029,0.25
+"North & Central America","Mexico","PAHO","Observed",2026,8,6,10360,51712,95484,21104,0.12,60132,0.37
+"North & Central America","Mexico","PAHO","Observed",2026,9,7,12082,63794,95484,31471,0.17,91603,0.54
+"North & Central America","Mexico","PAHO","Observed",2026,10,8,15066,78860,95484,33002,0.2,124605,0.75
+"North & Central America","Mexico","PAHO","Observed",2026,11,9,16253,95113,95484,20962,0.13,145567,0.88
+"North & Central America","Mexico",NA,"Unobserved",2026,12,10,NA,NA,95484,8663,0.05,154230,0.93
 "Pacific Islands","Marshall Islands","WHO","Observed",2025,1,9,0,0,0,181,0.11,793,0.77
 "Pacific Islands","Marshall Islands","WHO","Observed",2025,2,10,0,0,0,138,0.09,931,0.86
 "Pacific Islands","Marshall Islands","WHO","Observed",2025,3,11,0,0,0,70,0.1,1001,0.96
@@ -1310,15 +1310,15 @@
 "North & Central America","Panama","PAHO","Observed",2026,1,10,1015,1015,17377,993,0.11,9136,0.91
 "North & Central America","Panama","PAHO","Observed",2026,2,11,722,1737,17377,467,0.05,9603,0.96
 "North & Central America","Panama","PAHO","Observed",2026,3,12,778,2515,17377,357,0.04,9959,1
-"North & Central America","Panama","PAHO","Observed",2026,4,1,516,3031,20438,275,0.03,275,0.03
-"North & Central America","Panama","PAHO","Observed",2026,5,2,619,3650,20438,352,0.05,626,0.08
-"North & Central America","Panama","PAHO","Observed",2026,6,3,1567,5217,20438,625,0.06,1251,0.15
-"North & Central America","Panama","PAHO","Observed",2026,7,4,2038,7255,20438,1232,0.11,2483,0.25
-"North & Central America","Panama","PAHO","Observed",2026,8,5,2696,9951,20438,1209,0.11,3692,0.36
-"North & Central America","Panama","PAHO","Observed",2026,9,6,2064,12015,20438,1192,0.1,4883,0.46
-"North & Central America","Panama","Estimates","Unobserved",2026,10,7,1970,13985,20438,1146,0.11,6030,0.58
-"North & Central America","Panama","Estimates","Unobserved",2026,11,8,1754,15739,20438,1010,0.1,7040,0.68
-"North & Central America","Panama",NA,"Unobserved",2026,12,9,NA,NA,20438,1102,0.12,8143,0.8
+"North & Central America","Panama","PAHO","Observed",2026,4,1,545,3060,20494,275,0.03,275,0.03
+"North & Central America","Panama","PAHO","Observed",2026,5,2,617,3677,20494,352,0.05,626,0.08
+"North & Central America","Panama","PAHO","Observed",2026,6,3,1576,5253,20494,625,0.06,1251,0.15
+"North & Central America","Panama","PAHO","Observed",2026,7,4,1949,7202,20494,1232,0.11,2483,0.25
+"North & Central America","Panama","PAHO","Observed",2026,8,5,2769,9971,20494,1209,0.11,3692,0.36
+"North & Central America","Panama","PAHO","Observed",2026,9,6,2070,12041,20494,1192,0.1,4883,0.46
+"North & Central America","Panama","Estimates","Unobserved",2026,10,7,1970,14011,20494,1146,0.11,6030,0.58
+"North & Central America","Panama","Estimates","Unobserved",2026,11,8,1754,15765,20494,1010,0.1,7040,0.68
+"North & Central America","Panama",NA,"Unobserved",2026,12,9,NA,NA,20494,1102,0.12,8143,0.8
 "South America","Peru","PAHO","Observed",2025,1,5,6182,6182,32252,4669,0.11,15003,0.32
 "South America","Peru","PAHO","Observed",2025,2,6,4516,10698,32252,6132,0.11,21135,0.42
 "South America","Peru","PAHO","Observed",2025,3,7,7093,17791,32252,10153,0.12,31288,0.54
@@ -1327,22 +1327,22 @@
 "South America","Peru","PAHO","Observed",2025,6,10,2451,30022,32252,6269,0.08,61234,0.9
 "South America","Peru","PAHO","Observed",2025,7,11,1191,31213,32252,3979,0.05,65213,0.96
 "South America","Peru","PAHO","Observed",2025,8,12,1039,32252,32252,2672,0.04,67885,1
-"South America","Peru","PAHO","Observed",2025,9,1,1276,33528,56815,1798,0.03,1798,0.03
-"South America","Peru","PAHO","Observed",2025,10,2,1100,34628,56815,2156,0.04,3954,0.07
-"South America","Peru","PAHO","Observed",2025,11,3,1751,36379,56815,3525,0.08,7479,0.14
-"South America","Peru","PAHO","Observed",2025,12,4,863,37242,56815,2855,0.06,10335,0.2
-"South America","Peru","PAHO","Observed",2026,1,5,2206,2206,56815,4669,0.11,15003,0.32
-"South America","Peru","PAHO","Observed",2026,2,6,2438,4644,56815,6132,0.11,21135,0.42
-"South America","Peru","PAHO","Observed",2026,3,7,4791,9435,56815,10153,0.12,31288,0.54
-"South America","Peru","PAHO","Observed",2026,4,8,6186,15621,56815,11825,0.14,43113,0.68
-"South America","Peru","PAHO","Observed",2026,5,9,7526,23147,56815,11852,0.14,54965,0.82
-"South America","Peru","PAHO","Observed",2026,6,10,9333,32480,56815,6269,0.08,61234,0.9
-"South America","Peru","PAHO","Observed",2026,7,11,6483,38963,56815,3979,0.05,65213,0.96
-"South America","Peru","PAHO","Observed",2026,8,12,12862,51825,56815,2672,0.04,67885,1
-"South America","Peru","PAHO","Observed",2026,9,1,16168,67993,507682,1798,0.03,1798,0.03
-"South America","Peru","PAHO","Observed",2026,10,2,33820,101813,507682,2156,0.04,3954,0.07
-"South America","Peru","PAHO","Observed",2026,11,3,23244,125057,507682,3525,0.08,7479,0.14
-"South America","Peru",NA,"Unobserved",2026,12,4,NA,NA,507682,2855,0.06,10335,0.2
+"South America","Peru","PAHO","Observed",2025,9,1,1276,33528,56298,1798,0.03,1798,0.03
+"South America","Peru","PAHO","Observed",2025,10,2,1100,34628,56298,2156,0.04,3954,0.07
+"South America","Peru","PAHO","Observed",2025,11,3,1751,36379,56298,3525,0.08,7479,0.14
+"South America","Peru","PAHO","Observed",2025,12,4,920,37299,56298,2855,0.06,10335,0.2
+"South America","Peru","PAHO","Observed",2026,1,5,2210,2210,56298,4669,0.11,15003,0.32
+"South America","Peru","PAHO","Observed",2026,2,6,2443,4653,56298,6132,0.11,21135,0.42
+"South America","Peru","PAHO","Observed",2026,3,7,4803,9456,56298,10153,0.12,31288,0.54
+"South America","Peru","PAHO","Observed",2026,4,8,5978,15434,56298,11825,0.14,43113,0.68
+"South America","Peru","PAHO","Observed",2026,5,9,7403,22837,56298,11852,0.14,54965,0.82
+"South America","Peru","PAHO","Observed",2026,6,10,9232,32069,56298,6269,0.08,61234,0.9
+"South America","Peru","PAHO","Observed",2026,7,11,6893,38962,56298,3979,0.05,65213,0.96
+"South America","Peru","PAHO","Observed",2026,8,12,12289,51251,56298,2672,0.04,67885,1
+"South America","Peru","PAHO","Observed",2026,9,1,15668,66919,711941,1798,0.03,1798,0.03
+"South America","Peru","PAHO","Observed",2026,10,2,30992,97911,711941,2156,0.04,3954,0.07
+"South America","Peru","PAHO","Observed",2026,11,3,56036,153947,711941,3525,0.08,7479,0.14
+"South America","Peru",NA,"Unobserved",2026,12,4,NA,NA,711941,2855,0.06,10335,0.2
 "Pacific Islands","Palau","WHO","Observed",2025,1,11,0,0,0,34,0.11,494,0.93
 "Pacific Islands","Palau","WHO","Observed",2025,2,12,0,0,0,15,0.07,509,1
 "Pacific Islands","Palau","WHO","Observed",2025,3,1,0,0,49,30,0.07,30,0.07
@@ -1382,39 +1382,39 @@
 "Caribbean","Puerto Rico","PAHO","Observed",2026,1,10,239,239,2455,393,0.11,5333,0.86
 "Caribbean","Puerto Rico","PAHO","Observed",2026,2,11,116,355,2455,282,0.08,5615,0.94
 "Caribbean","Puerto Rico","PAHO","Observed",2026,3,12,159,514,2455,257,0.06,5872,1
-"Caribbean","Puerto Rico","PAHO","Observed",2026,4,1,124,638,789,257,0.04,257,0.04
-"Caribbean","Puerto Rico","PAHO","Observed",2026,5,2,100,738,789,315,0.06,572,0.1
-"Caribbean","Puerto Rico","PAHO","Observed",2026,6,3,115,853,789,312,0.05,885,0.15
-"Caribbean","Puerto Rico","PAHO","Observed",2026,7,4,29,882,789,456,0.07,1341,0.22
-"Caribbean","Puerto Rico","PAHO","Observed",2026,8,5,38,920,789,513,0.08,1854,0.3
-"Caribbean","Puerto Rico","PAHO","Observed",2026,9,6,23,943,789,576,0.09,2430,0.38
-"Caribbean","Puerto Rico","PAHO","Observed",2026,10,7,44,987,789,742,0.12,3172,0.5
-"Caribbean","Puerto Rico","PAHO","Observed",2026,11,8,29,1016,789,948,0.13,4119,0.64
-"Caribbean","Puerto Rico",NA,"Unobserved",2026,12,9,NA,NA,789,821,0.11,4940,0.75
+"Caribbean","Puerto Rico","PAHO","Observed",2026,4,1,124,638,768,257,0.04,257,0.04
+"Caribbean","Puerto Rico","PAHO","Observed",2026,5,2,100,738,768,315,0.06,572,0.1
+"Caribbean","Puerto Rico","PAHO","Observed",2026,6,3,116,854,768,312,0.05,885,0.15
+"Caribbean","Puerto Rico","PAHO","Observed",2026,7,4,28,882,768,456,0.07,1341,0.22
+"Caribbean","Puerto Rico","PAHO","Observed",2026,8,5,38,920,768,513,0.08,1854,0.3
+"Caribbean","Puerto Rico","PAHO","Observed",2026,9,6,22,942,768,576,0.09,2430,0.38
+"Caribbean","Puerto Rico","PAHO","Observed",2026,10,7,39,981,768,742,0.12,3172,0.5
+"Caribbean","Puerto Rico","PAHO","Observed",2026,11,8,22,1003,768,948,0.13,4119,0.64
+"Caribbean","Puerto Rico",NA,"Unobserved",2026,12,9,NA,NA,768,821,0.11,4940,0.75
 "South America","Paraguay","PAHO","Observed",2025,1,7,4664,4664,21838,14981,0.14,29154,0.5
 "South America","Paraguay","PAHO","Observed",2025,2,8,3832,8496,21838,15298,0.15,44452,0.65
 "South America","Paraguay","PAHO","Observed",2025,3,9,4747,13243,21838,11456,0.15,55908,0.8
 "South America","Paraguay","PAHO","Observed",2025,4,10,2923,16166,21838,5536,0.09,61445,0.89
 "South America","Paraguay","PAHO","Observed",2025,5,11,3701,19867,21838,4001,0.07,65446,0.96
 "South America","Paraguay","PAHO","Observed",2025,6,12,1971,21838,21838,1642,0.04,67088,1
-"South America","Paraguay","PAHO","Observed",2025,7,1,870,22708,18662,1098,0.04,1098,0.04
-"South America","Paraguay","PAHO","Observed",2025,8,2,877,23585,18662,1697,0.06,2796,0.1
-"South America","Paraguay","PAHO","Observed",2025,9,3,1338,24923,18662,1191,0.03,3987,0.14
-"South America","Paraguay","PAHO","Observed",2025,10,4,1750,26673,18662,2234,0.06,6221,0.2
-"South America","Paraguay","PAHO","Observed",2025,11,5,2523,29196,18662,2624,0.07,8845,0.27
-"South America","Paraguay","PAHO","Observed",2025,12,6,2460,31656,18662,5329,0.1,14173,0.37
-"South America","Paraguay","PAHO","Observed",2026,1,7,2905,2905,18662,14981,0.14,29154,0.5
-"South America","Paraguay","PAHO","Observed",2026,2,8,1795,4700,18662,15298,0.15,44452,0.65
-"South America","Paraguay","PAHO","Observed",2026,3,9,1717,6417,18662,11456,0.15,55908,0.8
-"South America","Paraguay","PAHO","Observed",2026,4,10,1382,7799,18662,5536,0.09,61445,0.89
-"South America","Paraguay","PAHO","Observed",2026,5,11,588,8387,18662,4001,0.07,65446,0.96
-"South America","Paraguay","PAHO","Observed",2026,6,12,457,8844,18662,1642,0.04,67088,1
-"South America","Paraguay","PAHO","Observed",2026,7,1,542,9386,13051,1098,0.04,1098,0.04
-"South America","Paraguay","PAHO","Observed",2026,8,2,667,10053,13051,1697,0.06,2796,0.1
-"South America","Paraguay","PAHO","Observed",2026,9,3,669,10722,13051,1191,0.03,3987,0.14
-"South America","Paraguay","PAHO","Observed",2026,10,4,922,11644,13051,2234,0.06,6221,0.2
-"South America","Paraguay","PAHO","Observed",2026,11,5,701,12345,13051,2624,0.07,8845,0.27
-"South America","Paraguay",NA,"Unobserved",2026,12,6,NA,NA,13051,5329,0.1,14173,0.37
+"South America","Paraguay","PAHO","Observed",2025,7,1,870,22708,18646,1098,0.04,1098,0.04
+"South America","Paraguay","PAHO","Observed",2025,8,2,877,23585,18646,1697,0.06,2796,0.1
+"South America","Paraguay","PAHO","Observed",2025,9,3,1338,24923,18646,1191,0.03,3987,0.14
+"South America","Paraguay","PAHO","Observed",2025,10,4,1750,26673,18646,2234,0.06,6221,0.2
+"South America","Paraguay","PAHO","Observed",2025,11,5,2523,29196,18646,2624,0.07,8845,0.27
+"South America","Paraguay","PAHO","Observed",2025,12,6,2460,31656,18646,5329,0.1,14173,0.37
+"South America","Paraguay","PAHO","Observed",2026,1,7,2904,2904,18646,14981,0.14,29154,0.5
+"South America","Paraguay","PAHO","Observed",2026,2,8,1795,4699,18646,15298,0.15,44452,0.65
+"South America","Paraguay","PAHO","Observed",2026,3,9,1718,6417,18646,11456,0.15,55908,0.8
+"South America","Paraguay","PAHO","Observed",2026,4,10,1389,7806,18646,5536,0.09,61445,0.89
+"South America","Paraguay","PAHO","Observed",2026,5,11,585,8391,18646,4001,0.07,65446,0.96
+"South America","Paraguay","PAHO","Observed",2026,6,12,437,8828,18646,1642,0.04,67088,1
+"South America","Paraguay","PAHO","Observed",2026,7,1,576,9404,16585,1098,0.04,1098,0.04
+"South America","Paraguay","PAHO","Observed",2026,8,2,651,10055,16585,1697,0.06,2796,0.1
+"South America","Paraguay","PAHO","Observed",2026,9,3,680,10735,16585,1191,0.03,3987,0.14
+"South America","Paraguay","PAHO","Observed",2026,10,4,929,11664,16585,2234,0.06,6221,0.2
+"South America","Paraguay","PAHO","Observed",2026,11,5,1613,13277,16585,2624,0.07,8845,0.27
+"South America","Paraguay",NA,"Unobserved",2026,12,6,NA,NA,16585,5329,0.1,14173,0.37
 "Pacific Islands","French Polynesia","WHO","Observed",2025,1,9,223,223,762,130,0.12,856,0.75
 "Pacific Islands","French Polynesia","WHO","Observed",2025,2,10,131,354,762,82,0.08,938,0.83
 "Pacific Islands","French Polynesia","WHO","Observed",2025,3,11,240,594,762,92,0.09,1030,0.92
@@ -1572,17 +1572,17 @@
 "North & Central America","El Salvador","PAHO","Observed",2025,11,10,298,5636,6153,1517,0.07,17820,0.89
 "North & Central America","El Salvador","PAHO","Observed",2025,12,11,197,5833,6153,787,0.04,18607,0.93
 "North & Central America","El Salvador","PAHO","Observed",2026,1,12,731,731,6153,1038,0.07,19645,1
-"North & Central America","El Salvador","PAHO","Observed",2026,2,1,371,1102,7982,808,0.06,808,0.06
-"North & Central America","El Salvador","PAHO","Observed",2026,3,2,463,1565,7982,993,0.06,1801,0.12
-"North & Central America","El Salvador","PAHO","Observed",2026,4,3,358,1923,7982,928,0.06,2730,0.18
-"North & Central America","El Salvador","PAHO","Observed",2026,5,4,219,2142,7982,1331,0.08,4061,0.26
-"North & Central America","El Salvador","PAHO","Observed",2026,6,5,439,2581,7982,1941,0.1,6002,0.36
-"North & Central America","El Salvador","PAHO","Observed",2026,7,6,637,3218,7982,2424,0.12,8426,0.48
-"North & Central America","El Salvador","PAHO","Observed",2026,8,7,1239,4457,7982,3143,0.13,11569,0.6
-"North & Central America","El Salvador","PAHO","Observed",2026,9,8,1378,5835,7982,2653,0.12,14222,0.72
-"North & Central America","El Salvador","PAHO","Observed",2026,10,9,1441,7276,7982,2081,0.1,16303,0.82
-"North & Central America","El Salvador","Estimates","Unobserved",2026,11,10,442,7718,7982,1517,0.07,17820,0.89
-"North & Central America","El Salvador",NA,"Unobserved",2026,12,11,NA,NA,7982,787,0.04,18607,0.93
+"North & Central America","El Salvador","PAHO","Observed",2026,2,1,371,1102,8371,808,0.06,808,0.06
+"North & Central America","El Salvador","PAHO","Observed",2026,3,2,463,1565,8371,993,0.06,1801,0.12
+"North & Central America","El Salvador","PAHO","Observed",2026,4,3,358,1923,8371,928,0.06,2730,0.18
+"North & Central America","El Salvador","PAHO","Observed",2026,5,4,219,2142,8371,1331,0.08,4061,0.26
+"North & Central America","El Salvador","PAHO","Observed",2026,6,5,439,2581,8371,1941,0.1,6002,0.36
+"North & Central America","El Salvador","PAHO","Observed",2026,7,6,637,3218,8371,2424,0.12,8426,0.48
+"North & Central America","El Salvador","PAHO","Observed",2026,8,7,1239,4457,8371,3143,0.13,11569,0.6
+"North & Central America","El Salvador","PAHO","Observed",2026,9,8,1378,5835,8371,2653,0.12,14222,0.72
+"North & Central America","El Salvador","PAHO","Observed",2026,10,9,1441,7276,8371,2081,0.1,16303,0.82
+"North & Central America","El Salvador","PAHO","Observed",2026,11,10,921,8197,8371,1517,0.07,17820,0.89
+"North & Central America","El Salvador",NA,"Unobserved",2026,12,11,NA,NA,8371,787,0.04,18607,0.93
 "South America","Suriname","PAHO","Observed",2025,1,10,75,75,526,53,0.21,244,0.68
 "South America","Suriname","PAHO","Observed",2025,2,11,162,237,526,74,0.21,318,0.89
 "South America","Suriname","PAHO","Observed",2025,3,12,289,526,526,49,0.11,367,1
@@ -1723,10 +1723,10 @@
 "East & Southeast Asia","Timor-Leste","SEARO","Observed",2026,6,10,84,4579,5144,55,0.04,1385,0.96
 "East & Southeast Asia","Timor-Leste","SEARO","Observed",2026,7,11,19,4598,5144,37,0.03,1422,0.98
 "East & Southeast Asia","Timor-Leste","SEARO","Observed",2026,8,12,6,4604,5144,23,0.02,1445,1
-"East & Southeast Asia","Timor-Leste","SEARO","Observed",2026,9,1,2,4606,55,16,0.01,16,0.01
-"East & Southeast Asia","Timor-Leste","WHO","Observed",2026,10,2,0,4606,55,26,0.02,43,0.04
-"East & Southeast Asia","Timor-Leste","Estimates","Unobserved",2026,11,3,109,4715,55,25,0.02,67,0.06
-"East & Southeast Asia","Timor-Leste","SEARO","Unobserved",2026,12,4,NA,NA,55,63,0.05,130,0.11
+"East & Southeast Asia","Timor-Leste","SEARO","Observed",2026,9,1,2,4606,83,16,0.01,16,0.01
+"East & Southeast Asia","Timor-Leste","SEARO","Observed",2026,10,2,1,4607,83,26,0.02,43,0.04
+"East & Southeast Asia","Timor-Leste","Estimates","Unobserved",2026,11,3,109,4716,83,25,0.02,67,0.06
+"East & Southeast Asia","Timor-Leste","SEARO","Unobserved",2026,12,4,NA,NA,83,63,0.05,130,0.11
 "Pacific Islands","Tonga","WHO","Observed",2025,1,9,0,0,1285,39,0.06,538,0.56
 "Pacific Islands","Tonga","WHO","Observed",2025,2,10,249,249,1285,100,0.12,638,0.68
 "Pacific Islands","Tonga","WHO","Observed",2025,3,11,603,852,1285,173,0.19,811,0.88
@@ -1861,16 +1861,16 @@
 "North & Central America","United States Of America","PAHO","Observed",2025,12,10,75,1153,1064,85,0.14,692,0.89
 "North & Central America","United States Of America","PAHO","Observed",2026,1,11,27,27,1064,31,0.05,724,0.94
 "North & Central America","United States Of America","PAHO","Observed",2026,2,12,27,54,1064,30,0.06,753,1
-"North & Central America","United States Of America","PAHO","Observed",2026,3,1,37,91,1926,39,0.05,39,0.05
-"North & Central America","United States Of America","PAHO","Observed",2026,4,2,16,107,1926,30,0.03,69,0.08
-"North & Central America","United States Of America","PAHO","Observed",2026,5,3,22,129,1926,30,0.04,99,0.12
-"North & Central America","United States Of America","PAHO","Observed",2026,6,4,44,173,1926,36,0.04,134,0.16
-"North & Central America","United States Of America","PAHO","Observed",2026,7,5,49,222,1926,70,0.1,205,0.26
-"North & Central America","United States Of America","PAHO","Observed",2026,8,6,129,351,1926,89,0.11,294,0.37
-"North & Central America","United States Of America","PAHO","Observed",2026,9,7,533,884,1926,116,0.12,410,0.49
-"North & Central America","United States Of America","PAHO","Observed",2026,10,8,403,1287,1926,109,0.14,519,0.63
-"North & Central America","United States Of America","PAHO","Observed",2026,11,9,214,1501,1926,88,0.12,607,0.75
-"North & Central America","United States Of America",NA,"Unobserved",2026,12,10,NA,NA,1926,85,0.14,692,0.89
+"North & Central America","United States Of America","PAHO","Observed",2026,3,1,37,91,2101,39,0.05,39,0.05
+"North & Central America","United States Of America","PAHO","Observed",2026,4,2,16,107,2101,30,0.03,69,0.08
+"North & Central America","United States Of America","PAHO","Observed",2026,5,3,22,129,2101,30,0.04,99,0.12
+"North & Central America","United States Of America","PAHO","Observed",2026,6,4,44,173,2101,36,0.04,134,0.16
+"North & Central America","United States Of America","PAHO","Observed",2026,7,5,49,222,2101,70,0.1,205,0.26
+"North & Central America","United States Of America","PAHO","Observed",2026,8,6,129,351,2101,89,0.11,294,0.37
+"North & Central America","United States Of America","PAHO","Observed",2026,9,7,533,884,2101,116,0.12,410,0.49
+"North & Central America","United States Of America","PAHO","Observed",2026,10,8,403,1287,2101,109,0.14,519,0.63
+"North & Central America","United States Of America","PAHO","Observed",2026,11,9,346,1633,2101,88,0.12,607,0.75
+"North & Central America","United States Of America",NA,"Unobserved",2026,12,10,NA,NA,2101,85,0.14,692,0.89
 "Caribbean","Saint Vincent And The Grenadines","WHO","Observed",2025,1,10,0,0,2,49,0.19,274,0.88
 "Caribbean","Saint Vincent And The Grenadines","PAHO","Observed",2025,2,11,2,2,2,19,0.07,293,0.95
 "Caribbean","Saint Vincent And The Grenadines","WHO","Observed",2025,3,12,0,2,2,13,0.05,306,1
@@ -1910,15 +1910,15 @@
 "South America","Venezuela","PAHO","Observed",2026,1,10,2039,2039,31415,3928,0.12,28558,0.84
 "South America","Venezuela","PAHO","Observed",2026,2,11,1662,3701,31415,2748,0.09,31306,0.93
 "South America","Venezuela","PAHO","Observed",2026,3,12,1493,5194,31415,2019,0.07,33324,1
-"South America","Venezuela","PAHO","Observed",2026,4,1,975,6169,16105,1943,0.06,1943,0.06
-"South America","Venezuela","PAHO","Observed",2026,5,2,1047,7216,16105,2636,0.08,4579,0.15
-"South America","Venezuela","PAHO","Observed",2026,6,3,1399,8615,16105,2377,0.07,6956,0.22
-"South America","Venezuela","PAHO","Observed",2026,7,4,1433,10048,16105,2500,0.08,9456,0.3
-"South America","Venezuela","PAHO","Observed",2026,8,5,1807,11855,16105,2514,0.07,11970,0.37
-"South America","Venezuela","PAHO","Observed",2026,9,6,1389,13244,16105,2864,0.08,14834,0.45
-"South America","Venezuela","PAHO","Observed",2026,10,7,1501,14745,16105,3404,0.09,18238,0.55
-"South America","Venezuela","PAHO","Observed",2026,11,8,789,15534,16105,3440,0.09,21678,0.64
-"South America","Venezuela",NA,"Unobserved",2026,12,9,NA,NA,16105,2952,0.08,24629,0.72
+"South America","Venezuela","PAHO","Observed",2026,4,1,975,6169,17318,1943,0.06,1943,0.06
+"South America","Venezuela","PAHO","Observed",2026,5,2,1047,7216,17318,2636,0.08,4579,0.15
+"South America","Venezuela","PAHO","Observed",2026,6,3,1399,8615,17318,2377,0.07,6956,0.22
+"South America","Venezuela","PAHO","Observed",2026,7,4,1433,10048,17318,2500,0.08,9456,0.3
+"South America","Venezuela","PAHO","Observed",2026,8,5,1808,11856,17318,2514,0.07,11970,0.37
+"South America","Venezuela","PAHO","Observed",2026,9,6,1401,13257,17318,2864,0.08,14834,0.45
+"South America","Venezuela","PAHO","Observed",2026,10,7,1506,14763,17318,3404,0.09,18238,0.55
+"South America","Venezuela","PAHO","Observed",2026,11,8,1550,16313,17318,3440,0.09,21678,0.64
+"South America","Venezuela",NA,"Unobserved",2026,12,9,NA,NA,17318,2952,0.08,24629,0.72
 "Caribbean","Virgin Islands (Uk)","PAHO","Observed",2025,1,10,11,11,21,19,0.17,149,0.83
 "Caribbean","Virgin Islands (Uk)","PAHO","Observed",2025,2,11,4,15,21,9,0.08,158,0.91
 "Caribbean","Virgin Islands (Uk)","PAHO","Observed",2025,3,12,6,21,21,11,0.09,169,1
