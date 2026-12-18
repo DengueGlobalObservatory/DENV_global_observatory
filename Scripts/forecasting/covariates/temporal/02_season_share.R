@@ -15,7 +15,8 @@
 #'
 #' Input : Output/forecasting/training_data/training_panel_<snapshot_date>.csv
 #'         Output/forecasting/covariates/temporal/case_covariates_<snapshot_date>.csv
-#'         (read only for its iso3, origin_date, horizon and target_date keys)
+#'         (read only for its iso3, origin_date, horizon and target_date keys,
+#'         and last_recorded_date)
 #' Output: Output/forecasting/covariates/temporal/season_share_<snapshot_date>.csv
 #'
 #' Timeline:
@@ -24,7 +25,8 @@
 #' 17-12-2026: COVAR 1: each month's share of its complete season; mean share
 #'   of the target month over recent complete seasons. COVAR 2: variability of
 #'   recent season totals.
-#' 18-12-2026: COVAR 2b: variability (SD) of the target month's share.
+#' 18-12-2026: COVAR 2b: variability (SD) of the target month's share. COVAR 3:
+#'   recent severity ratio (latest 3 recorded months, observed / expected).
 
 # ---- Setup ------------------------------------------------------------------
 library(dplyr)
@@ -65,10 +67,11 @@ grid_path <- file.path(
 season_covariates <- read_csv(
   grid_path,
   col_types = cols_only(
-    iso3        = col_character(),
-    origin_date = col_date(),  # month the forecast is made from
-    horizon     = col_integer(),
-    target_date = col_date()   # month being forecast
+    iso3               = col_character(),
+    origin_date        = col_date(),  # month the forecast is made from
+    horizon            = col_integer(),
+    target_date        = col_date(),  # month being forecast
+    last_recorded_date = col_date()   # latest recorded month at the origin
   )
 )
 
@@ -187,3 +190,72 @@ season_covariates <- season_covariates |>
     relationship = "many-to-one"  # one value per country, origin and month
   ) |>
   select(-calendar_month)
+
+# ----COVAR 3: Recent severity ratio -------------------------------------------
+# observed cases over expected cases in the latest recorded months (the same
+# ratio as the GDO shows), where expected is the mean for that 
+# month over the recent complete seasons
+
+# A: the latest recorded month at each origin and the months before it
+recent_months <- season_covariates |>
+  distinct(iso3, origin_date, last_recorded_date) |>
+  filter(!is.na(last_recorded_date)) |>  # nothing recorded yet at this origin
+  cross_join(tibble(months_back = 0:(n_severity_months - 1))) |>
+  mutate(
+    month_date     = last_recorded_date %m-% months(months_back),
+    calendar_month = month(month_date)
+  )
+
+# observed cases; blank if the month was not recorded
+observed_cases <- panel |>
+  filter(data_status %in% c("observed", "corrected")) |>
+  select(iso3, month_date = date, observed = cases)
+
+# B: expected cases, the mean of each calendar month over the recent seasons
+expected_cases <- recent_seasons |>
+  inner_join(
+    select(season_months, iso3, season_start_year, calendar_month, cases),
+    by = join_by(iso3, season_start_year),
+    relationship = "many-to-many"  # 12 months a season, many origins a season
+  ) |>
+  group_by(iso3, origin_date, calendar_month) |>
+  summarise(
+    expected_seasons = n(),
+    expected         = mean(cases),
+    .groups          = "drop"
+  )
+
+# C: ratio of the sums over the latest months; blank unless every month was
+# recorded, had enough seasons and had some expected cases
+recent_severity <- recent_months |>
+  left_join(
+    observed_cases,
+    by = join_by(iso3, month_date),
+    relationship = "many-to-one"
+  ) |>
+  left_join(
+    expected_cases,
+    by = join_by(iso3, origin_date, calendar_month),
+    relationship = "many-to-one"
+  ) |>
+  group_by(iso3, origin_date) |>
+  summarise(
+    months_ready = sum(
+      !is.na(observed) & !is.na(expected) & expected_seasons >= min_recent_seasons
+    ),
+    severity_ratio_recent = if_else(
+      months_ready == n_severity_months & sum(expected) > 0,
+      sum(observed) / sum(expected),
+      NA
+    ),
+    .groups = "drop"
+  ) |>
+  select(iso3, origin_date, severity_ratio_recent)
+
+season_covariates <- season_covariates |>
+  left_join(
+    recent_severity,
+    by = join_by(iso3, origin_date),
+    relationship = "many-to-one"  # one value per country and origin
+  ) |>
+  select(-last_recorded_date)

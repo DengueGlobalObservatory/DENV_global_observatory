@@ -24,6 +24,7 @@
 #' 14-12-2026: Added the recent-season settings for the temporal covariates.
 #' 15-12-2026: Added the recent-year settings for the temporal covariates.
 #' 17-12-2026: Added the minimum seasons for the variability covariates.
+#' 18-12-2026: Added the number of recent months for the severity ratio.
 
 # ---- Pinned training snapshot ----------------------------------------------
 # The forecast layer trains and backtests against a frozen pipeline run, not a
@@ -75,6 +76,7 @@ n_recent_seasons     <- 4L                     # complete seasons to summarise
 max_season_age_years <- 6L                     # ignore seasons that ended earlier
 min_recent_seasons   <- 2L                     # fewer than this => blank (NA)
 min_seasons_variability <- 3L                  # same, for spread (CV and SD)
+n_severity_months    <- 3L                     # latest recorded months in the ratio
 
 # ---- Recent years used by the temporal covariates -------------------------
 n_recent_years       <- 5L                     # years of the same calendar month
