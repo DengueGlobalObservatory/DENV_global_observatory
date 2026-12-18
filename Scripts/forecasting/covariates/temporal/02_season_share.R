@@ -22,7 +22,8 @@
 #' ========
 #' 15-12-2026: Created. Step 1: read the training panel and the forecast grid.
 #' 17-12-2026: COVAR 1: each month's share of its complete season; mean share
-#'   of the target month over recent complete seasons.
+#'   of the target month over recent complete seasons. COVAR 2: variability of
+#'   recent season totals.
 
 # ---- Setup ------------------------------------------------------------------
 library(dplyr)
@@ -135,3 +136,24 @@ season_covariates <- season_covariates |>
   ) |>
   mutate(share_seasons_used = replace_na(share_seasons_used, 0L)) |>
   select(-calendar_month)
+
+# ----COVAR 2: Variability of recent season totals -----------------------------
+# coefficient of variation (standard deviation / mean) of the totals of the same
+# recent seasons; higher means seasons have differed more in size
+season_variability <- recent_seasons |>
+  group_by(iso3, origin_date) |>
+  summarise(
+    season_total_cv = if_else(
+      n() >= min_seasons_variability,
+      sd(season_total) / mean(season_total),
+      NA
+    ),
+    .groups = "drop"
+  )
+
+season_covariates <- season_covariates |>
+  left_join(
+    season_variability,
+    by = join_by(iso3, origin_date),
+    relationship = "many-to-one"  # one value per country and origin
+  )
