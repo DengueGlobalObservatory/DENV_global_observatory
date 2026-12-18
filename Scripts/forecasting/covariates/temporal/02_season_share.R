@@ -27,6 +27,7 @@
 #'   recent season totals.
 #' 18-12-2026: COVAR 2b: variability (SD) of the target month's share. COVAR 3:
 #'   recent severity ratio (latest 3 recorded months, observed / expected).
+#'   Saved the table.
 
 # ---- Setup ------------------------------------------------------------------
 library(dplyr)
@@ -259,3 +260,13 @@ season_covariates <- season_covariates |>
     relationship = "many-to-one"  # one value per country and origin
   ) |>
   select(-last_recorded_date)
+
+# ---- Save the table ---------------------------------------------------------
+# one file per snapshot, next to the basic covariates; the two files join on
+# iso3, origin_date, horizon and target_date
+out_dir <- file.path(forecast_out, "covariates", "temporal")
+
+write_csv(
+  season_covariates,
+  file.path(out_dir, paste0("season_share_", snapshot_date, ".csv"))
+)
