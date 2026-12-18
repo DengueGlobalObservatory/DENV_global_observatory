@@ -24,6 +24,7 @@
 #' 17-12-2026: COVAR 1: each month's share of its complete season; mean share
 #'   of the target month over recent complete seasons. COVAR 2: variability of
 #'   recent season totals.
+#' 18-12-2026: COVAR 2b: variability (SD) of the target month's share.
 
 # ---- Setup ------------------------------------------------------------------
 library(dplyr)
@@ -157,3 +158,32 @@ season_covariates <- season_covariates |>
     by = join_by(iso3, origin_date),
     relationship = "many-to-one"  # one value per country and origin
   )
+
+# ----COVAR 2b: Variability of the target month's share ------------------------
+# standard deviation of the target month's share across the same recent seasons;
+# higher means the shape of the season has been less stable. Raw share, not a CV,
+# because a share close to zero would make a CV very large
+share_variability <- recent_seasons |>
+  inner_join(
+    select(season_months, iso3, season_start_year, calendar_month, month_share),
+    by = join_by(iso3, season_start_year),
+    relationship = "many-to-many"  # 12 months a season, many origins a season
+  ) |>
+  group_by(iso3, origin_date, calendar_month) |>
+  summarise(
+    target_month_share_sd = if_else(
+      sum(!is.na(month_share)) >= min_seasons_variability,
+      sd(month_share, na.rm = TRUE),
+      NA
+    ),
+    .groups = "drop"
+  )
+
+season_covariates <- season_covariates |>
+  mutate(calendar_month = month(target_date)) |>
+  left_join(
+    share_variability,
+    by = join_by(iso3, origin_date, calendar_month),
+    relationship = "many-to-one"  # one value per country, origin and month
+  ) |>
+  select(-calendar_month)
