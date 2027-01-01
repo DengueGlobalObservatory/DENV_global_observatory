@@ -1,0 +1,219 @@
+[2027-01-01 17:51:26] INFO: Logging initialized.
+[2027-01-01 17:51:26] INFO: =============================================
+[2027-01-01 17:51:26] INFO: Created run directory: Output/2027_01_01
+[2027-01-01 17:51:26] INFO: Log file: Output/2027_01_01/pipeline_log_20270101_175126.txt
+[2027-01-01 17:51:26] INFO: R version: R version 4.4.1 (2024-06-14)
+[2027-01-01 17:51:26] INFO: Working directory: /home/runner/work/DENV_global_observatory/DENV_global_observatory
+[2027-01-01 17:51:26] INFO: =============================================
+[2027-01-01 17:51:26] INFO: Step 2: Opening dengue-related data sources...
+[2027-01-01 17:51:26] INFO: Starting compile_PAHO_github()...
+[2027-01-01 17:51:26] INFO: Querying GitHub API for data folders: https://api.github.com/repos/DengueGlobalObservatory/PAHO-crawler/contents/data
+[2027-01-01 17:51:26] INFO: Latest available folder: DL_20270101
+[2027-01-01 17:51:26] INFO: Found 52 CSV files in latest folder.
+[2027-01-01 17:51:26] INFO: Reading file: PAHO_2025_2027_W10_202701011630.csv
+[2027-01-01 17:51:27] WARNING: Cannot determine terminal size (system error 25, Inappropriate ioctl for device) @tty.c:31 (clic_tty_size)
+[2027-01-01 17:51:27] INFO: PAHO_2025_2027_W10_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:27] INFO: Reading file: PAHO_2025_2027_W11_202701011630.csv
+[2027-01-01 17:51:27] INFO: PAHO_2025_2027_W11_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:27] INFO: Reading file: PAHO_2025_2027_W12_202701011630.csv
+[2027-01-01 17:51:27] INFO: PAHO_2025_2027_W12_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:27] INFO: Reading file: PAHO_2025_2027_W13_202701011630.csv
+[2027-01-01 17:51:28] INFO: PAHO_2025_2027_W13_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:28] INFO: Reading file: PAHO_2025_2027_W14_202701011630.csv
+[2027-01-01 17:51:28] INFO: PAHO_2025_2027_W14_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:28] INFO: Reading file: PAHO_2025_2027_W15_202701011630.csv
+[2027-01-01 17:51:28] INFO: PAHO_2025_2027_W15_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:28] INFO: Reading file: PAHO_2025_2027_W16_202701011630.csv
+[2027-01-01 17:51:28] INFO: PAHO_2025_2027_W16_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:28] INFO: Reading file: PAHO_2025_2027_W17_202701011630.csv
+[2027-01-01 17:51:28] INFO: PAHO_2025_2027_W17_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:28] INFO: Reading file: PAHO_2025_2027_W18_202701011630.csv
+[2027-01-01 17:51:28] INFO: PAHO_2025_2027_W18_202701011630.csv read successfully with 92 rows.
+[2027-01-01 17:51:28] INFO: Reading file: PAHO_2025_2027_W19_202701011630.csv
+[2027-01-01 17:51:29] INFO: PAHO_2025_2027_W19_202701011630.csv read successfully with 92 rows.
+[2027-01-01 17:51:29] INFO: Reading file: PAHO_2025_2027_W1_202701011630.csv
+[2027-01-01 17:51:29] INFO: PAHO_2025_2027_W1_202701011630.csv read successfully with 89 rows.
+[2027-01-01 17:51:29] INFO: Reading file: PAHO_2025_2027_W20_202701011630.csv
+[2027-01-01 17:51:29] INFO: PAHO_2025_2027_W20_202701011630.csv read successfully with 92 rows.
+[2027-01-01 17:51:29] INFO: Reading file: PAHO_2025_2027_W21_202701011630.csv
+[2027-01-01 17:51:29] INFO: PAHO_2025_2027_W21_202701011630.csv read successfully with 92 rows.
+[2027-01-01 17:51:29] INFO: Reading file: PAHO_2025_2027_W22_202701011630.csv
+[2027-01-01 17:51:29] INFO: PAHO_2025_2027_W22_202701011630.csv read successfully with 92 rows.
+[2027-01-01 17:51:29] INFO: Reading file: PAHO_2025_2027_W23_202701011630.csv
+[2027-01-01 17:51:30] INFO: PAHO_2025_2027_W23_202701011630.csv read successfully with 92 rows.
+[2027-01-01 17:51:30] INFO: Reading file: PAHO_2025_2027_W24_202701011630.csv
+[2027-01-01 17:51:30] INFO: PAHO_2025_2027_W24_202701011630.csv read successfully with 92 rows.
+[2027-01-01 17:51:30] INFO: Reading file: PAHO_2025_2027_W25_202701011630.csv
+[2027-01-01 17:51:30] INFO: PAHO_2025_2027_W25_202701011630.csv read successfully with 92 rows.
+[2027-01-01 17:51:30] INFO: Reading file: PAHO_2025_2027_W26_202701011630.csv
+[2027-01-01 17:51:30] INFO: PAHO_2025_2027_W26_202701011630.csv read successfully with 92 rows.
+[2027-01-01 17:51:30] INFO: Reading file: PAHO_2025_2027_W27_202701011630.csv
+[2027-01-01 17:51:30] INFO: PAHO_2025_2027_W27_202701011630.csv read successfully with 92 rows.
+[2027-01-01 17:51:30] INFO: Reading file: PAHO_2025_2027_W28_202701011630.csv
+[2027-01-01 17:51:30] INFO: PAHO_2025_2027_W28_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:30] INFO: Reading file: PAHO_2025_2027_W29_202701011630.csv
+[2027-01-01 17:51:31] INFO: PAHO_2025_2027_W29_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:31] INFO: Reading file: PAHO_2025_2027_W2_202701011630.csv
+[2027-01-01 17:51:31] INFO: PAHO_2025_2027_W2_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:31] INFO: Reading file: PAHO_2025_2027_W30_202701011630.csv
+[2027-01-01 17:51:31] INFO: PAHO_2025_2027_W30_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:31] INFO: Reading file: PAHO_2025_2027_W31_202701011630.csv
+[2027-01-01 17:51:31] INFO: PAHO_2025_2027_W31_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:31] INFO: Reading file: PAHO_2025_2027_W32_202701011630.csv
+[2027-01-01 17:51:31] INFO: PAHO_2025_2027_W32_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:31] INFO: Reading file: PAHO_2025_2027_W33_202701011630.csv
+[2027-01-01 17:51:32] INFO: PAHO_2025_2027_W33_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:32] INFO: Reading file: PAHO_2025_2027_W34_202701011630.csv
+[2027-01-01 17:51:32] INFO: PAHO_2025_2027_W34_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:32] INFO: Reading file: PAHO_2025_2027_W35_202701011630.csv
+[2027-01-01 17:51:32] INFO: PAHO_2025_2027_W35_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:32] INFO: Reading file: PAHO_2025_2027_W36_202701011630.csv
+[2027-01-01 17:51:32] INFO: PAHO_2025_2027_W36_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:32] INFO: Reading file: PAHO_2025_2027_W37_202701011630.csv
+[2027-01-01 17:51:32] INFO: PAHO_2025_2027_W37_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:32] INFO: Reading file: PAHO_2025_2027_W38_202701011630.csv
+[2027-01-01 17:51:33] INFO: PAHO_2025_2027_W38_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:33] INFO: Reading file: PAHO_2025_2027_W39_202701011630.csv
+[2027-01-01 17:51:33] INFO: PAHO_2025_2027_W39_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:33] INFO: Reading file: PAHO_2025_2027_W3_202701011630.csv
+[2027-01-01 17:51:33] INFO: PAHO_2025_2027_W3_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:33] INFO: Reading file: PAHO_2025_2027_W40_202701011630.csv
+[2027-01-01 17:51:33] INFO: PAHO_2025_2027_W40_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:33] INFO: Reading file: PAHO_2025_2027_W41_202701011630.csv
+[2027-01-01 17:51:33] INFO: PAHO_2025_2027_W41_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:33] INFO: Reading file: PAHO_2025_2027_W42_202701011630.csv
+[2027-01-01 17:51:33] INFO: PAHO_2025_2027_W42_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:33] INFO: Reading file: PAHO_2025_2027_W43_202701011630.csv
+[2027-01-01 17:51:34] INFO: PAHO_2025_2027_W43_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:34] INFO: Reading file: PAHO_2025_2027_W44_202701011630.csv
+[2027-01-01 17:51:34] INFO: PAHO_2025_2027_W44_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:34] INFO: Reading file: PAHO_2025_2027_W45_202701011630.csv
+[2027-01-01 17:51:34] INFO: PAHO_2025_2027_W45_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:34] INFO: Reading file: PAHO_2025_2027_W46_202701011630.csv
+[2027-01-01 17:51:34] INFO: PAHO_2025_2027_W46_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:34] INFO: Reading file: PAHO_2025_2027_W47_202701011630.csv
+[2027-01-01 17:51:34] INFO: PAHO_2025_2027_W47_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:34] INFO: Reading file: PAHO_2025_2027_W48_202701011630.csv
+[2027-01-01 17:51:34] INFO: PAHO_2025_2027_W48_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:34] INFO: Reading file: PAHO_2025_2027_W49_202701011630.csv
+[2027-01-01 17:51:35] INFO: PAHO_2025_2027_W49_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:35] INFO: Reading file: PAHO_2025_2027_W4_202701011630.csv
+[2027-01-01 17:51:35] INFO: PAHO_2025_2027_W4_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:35] INFO: Reading file: PAHO_2025_2027_W50_202701011630.csv
+[2027-01-01 17:51:35] INFO: PAHO_2025_2027_W50_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:35] INFO: Reading file: PAHO_2025_2027_W51_202701011630.csv
+[2027-01-01 17:51:35] INFO: PAHO_2025_2027_W51_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:35] INFO: Reading file: PAHO_2025_2027_W52_202701011630.csv
+[2027-01-01 17:51:35] INFO: PAHO_2025_2027_W52_202701011630.csv read successfully with 93 rows.
+[2027-01-01 17:51:35] INFO: Reading file: PAHO_2025_2027_W5_202701011630.csv
+[2027-01-01 17:51:35] INFO: PAHO_2025_2027_W5_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:35] INFO: Reading file: PAHO_2025_2027_W6_202701011630.csv
+[2027-01-01 17:51:36] INFO: PAHO_2025_2027_W6_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:36] INFO: Reading file: PAHO_2025_2027_W7_202701011630.csv
+[2027-01-01 17:51:36] INFO: PAHO_2025_2027_W7_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:36] INFO: Reading file: PAHO_2025_2027_W8_202701011630.csv
+[2027-01-01 17:51:36] INFO: PAHO_2025_2027_W8_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:36] INFO: Reading file: PAHO_2025_2027_W9_202701011630.csv
+[2027-01-01 17:51:36] INFO: PAHO_2025_2027_W9_202701011630.csv read successfully with 91 rows.
+[2027-01-01 17:51:36] WARNING: Cannot determine terminal size (system error 25, Inappropriate ioctl for device) @tty.c:31 (clic_tty_size)
+[2027-01-01 17:51:36] WARNING: Cannot determine terminal size (system error 25, Inappropriate ioctl for device) @tty.c:31 (clic_tty_size)
+[2027-01-01 17:51:36] INFO: ✅ PAHO compilation complete for week 20270101
+[2027-01-01 17:51:36] INFO: Rows: 4790 Cols: 19
+[2027-01-01 17:51:36] INFO: Total duration: 10.33 seconds
+[2027-01-01 17:51:36] INFO: Start WHO - API download...
+[2027-01-01 17:51:36] INFO: WHO - Opening file:dengue-global-data-2026-12-23.xlsx
+
+[2027-01-01 17:51:38] WARNING: Cannot determine terminal size (system error 25, Inappropriate ioctl for device) @tty.c:31 (clic_tty_size)
+[2027-01-01 17:51:38] WARNING: Cannot determine terminal size (system error 25, Inappropriate ioctl for device) @tty.c:31 (clic_tty_size)
+[2027-01-01 17:51:38] INFO: Start SEARO - API download...
+[2027-01-01 17:51:38] INFO: SEARO - Opening file:SEARO_National_data_20270101_1614.csv
+
+[2027-01-01 17:51:38] INFO: Open Open Dengue 
+[2027-01-01 17:51:38] INFO: Open Dengue complete
+[2027-01-01 17:51:38] INFO: Loaded datasets — OD_national: 60060 rows, PAHO: 4790 rows, SEARO: 888 rows, WHO: 12761 rows
+[2027-01-01 17:51:38] INFO: Completed 01_dengue_data.R
+[2027-01-01 17:51:38] INFO: All expected data objects are present.
+[2027-01-01 17:51:38] INFO: Object sizes — OD_national: 60060 rows, paho: 4790 rows, searo: 888 rows, who: 12761 rows
+[2027-01-01 17:51:38] INFO: Country tracking initialized with 211 unique countries (by iso3)
+[2027-01-01 17:51:38] INFO: Country tracking initialized with 348 countries
+[2027-01-01 17:51:38] INFO: Step 3: selected and combine historic data
+[2027-01-01 17:51:38] INFO: Step 3: selecting historic data (simplified: OD_national preferred, WHO as fallback)
+[2027-01-01 17:51:39] INFO: OpenDengue records prepared: 25740
+[2027-01-01 17:51:39] WARNING: Cannot determine terminal size (system error 25, Inappropriate ioctl for device) @tty.c:31 (clic_tty_size)
+[2027-01-01 17:51:39] INFO: Step Step_2_Cleaned_Data: 211 countries present
+[2027-01-01 17:51:39] INFO: WHO records prepared: 11474
+[2027-01-01 17:51:39] INFO: Combined dataset rows: 37214
+[2027-01-01 17:51:39] INFO: Country names normalized to canonical names per iso3
+[2027-01-01 17:51:44] INFO: Filtered combined dataset rows: 19317
+[2027-01-01 17:51:44] INFO: Removed all-zero years only - seasonal filtering will handle completeness requirements.
+[2027-01-01 17:51:44] INFO: Finished combining OpenDengue and WHO data in 01_select_historic_data.R script.
+[2027-01-01 17:51:44] INFO: Created drop reasons for 66 countries dropped at step 3b filtering (all-zero years only)
+[2027-01-01 17:51:44] INFO: Using country-specific drop reasons for 66 countries at step 3b
+[2027-01-01 17:51:44] INFO: Step Step_3a_After_Case_Filter: 145 countries present
+[2027-01-01 17:51:44] INFO: Step 3: define average season
+[2027-01-01 17:51:44] INFO: Running 02_identify_seasonal_baseline.
+[2027-01-01 17:51:44] INFO: Step 3c Filter 1 (complete seasons): 145 countries before, 122 countries after, 23 dropped
+[2027-01-01 17:51:44] INFO: Step 3c Filter 2 (min cases): 122 countries before, 115 countries after, 7 dropped
+[2027-01-01 17:51:44] INFO: Step 3c Filter 3 (min seasons): 115 countries before, 97 countries after, 18 dropped
+[2027-01-01 17:51:44] INFO: Created drop reasons for 48 countries dropped at seasonal filtering
+[2027-01-01 17:51:47] INFO: Using country-specific drop reasons for 48 countries
+[2027-01-01 17:51:47] INFO: Step Step_3b_After_Seasonal_filter: 97 countries present
+[2027-01-01 17:51:47] INFO: Seasonal baseline identified for 97 locations.
+[2027-01-01 17:51:47] INFO: No multiple observations per country-month found - each country-month has unique season_nMonth
+[2027-01-01 17:51:47] INFO: Locations with monthly NB parameters: 96 (AFG, ATG, ARG, ABW, AUS, BHS, BGD, BRB, BLZ, BTN, BOL, BRA, VGB, BRN, BFA, KHM, BES, CYM, CHN, COL, COK, CRI, CIV, CUB, CUW, DMA, DOM, ECU, SLV, ERI, ETH, FJI, GUF, PYF, GRD, GLP, GTM, GUY, HTI, HND, IND, IDN, JAM, KEN, KIR, LAO, MYS, MDV, MHL, MTQ, MRT, MEX, FSM, MMR, NPL, NCL, NIC, OMN, PAK, PLW, PAN, PRY, PER, PHL, PRI, REU, MAF, WSM, SAU, SEN, SYC, SGP, SXM, SLB, LKA, BLM, KNA, LCA, VCT, SDN, SUR, TWN, TZA, THA, TLS, TON, TTO, TCA, TUV, USA, URY, VUT, VEN, VNM, WLF, YEM)
+[2027-01-01 17:51:47] INFO: Locations with cumulative NB parameters (for real-time severity): 96 (AFG, ATG, ARG, ABW, AUS, BHS, BGD, BRB, BLZ, BTN, BOL, BRA, VGB, BRN, BFA, KHM, BES, CYM, CHN, COL, COK, CRI, CIV, CUB, CUW, DMA, DOM, ECU, SLV, ERI, ETH, FJI, GUF, PYF, GRD, GLP, GTM, GUY, HTI, HND, IND, IDN, JAM, KEN, KIR, LAO, MYS, MDV, MHL, MTQ, MRT, MEX, FSM, MMR, NPL, NCL, NIC, OMN, PAK, PLW, PAN, PRY, PER, PHL, PRI, REU, MAF, WSM, SAU, SEN, SYC, SGP, SXM, SLB, LKA, BLM, KNA, LCA, VCT, SDN, SUR, TWN, TZA, THA, TLS, TON, TTO, TCA, TUV, USA, URY, VUT, VEN, VNM, WLF, YEM)
+[2027-01-01 17:51:47] WARNING: Warning: 1 locations missing cumulative NB parameters (real-time severity unavailable): CHL
+[2027-01-01 17:51:47] INFO: Cumulative NB mean range: 1.2 to 2122794.9 (median: 1263.3)
+[2027-01-01 17:51:47] INFO: Completed 02_identify_seasonal_baseline.
+[2027-01-01 17:51:47] INFO: Step 4: select current season data and backfill
+[2027-01-01 17:51:47] INFO: Running 02_V2_monthly_source_selection.
+[2027-01-01 17:51:47] INFO: PAHO delay correction: 1723/4790 rows corrected, 3067 excluded
+[2027-01-01 17:51:47] INFO: PAHO correction reasons: no_lookup_match=2944, applied_mean=1717, country_excluded=104, insufficient_n_rf=16, applied_median=6, rf_exceeds_max=3
+[2027-01-01 17:51:47] WARNING: missing value where TRUE/FALSE needed
+[2027-01-01 17:51:47] INFO: Step Step_4a_PAHO_After_Correction: 47 countries present
+[2027-01-01 17:51:47] INFO: Recorded 47 countries after PAHO correction
+[2027-01-01 17:51:47] INFO: WHO delay correction: 879/12761 rows corrected, 11809 excluded
+[2027-01-01 17:51:47] INFO: WHO correction reasons: no_lookup_match=11666, applied_mean=931, insufficient_n_rf=143, applied_median=21
+[2027-01-01 17:51:47] WARNING: missing value where TRUE/FALSE needed
+[2027-01-01 17:51:47] INFO: Step Step_4b_WHO_After_Correction: 197 countries present
+[2027-01-01 17:51:47] INFO: Recorded 197 countries after WHO correction
+[2027-01-01 17:51:47] INFO: Saved PAHO/WHO correction audit CSVs to Output/2027_01_01/inital_rf_correction
+[2027-01-01 17:51:47] INFO: PAHO monthly rows after correction: 1574
+[2027-01-01 17:51:47] WARNING: missing value where TRUE/FALSE needed
+[2027-01-01 17:51:47] INFO: PAHO countries with data for 2027: 0/47
+[2027-01-01 17:51:47] WARNING: Warning: 47 PAHO countries without data for current year (2027): AIA, ATG, ARG, ABW, BHS, BRB, BLZ, BMU, BOL, BRA, CAN, CYM, CHL, COL, CRI, CUB, DOM, ECU, SLV, GUF, GRD, GLP, GTM, GUY, HND, JAM, MTQ, MEX, MSR, NIC, PAN, PRY, PER, PRI, BLM, KNA, LCA, VCT, SXM, SUR, TTO, TCA, USA, URY, VEN, VGB, VIR
+[2027-01-01 17:51:48] WARNING: missing value where TRUE/FALSE needed
+[2027-01-01 17:51:48] INFO: Step Step_4b_PAHO_After_Negative_Handling: 47 countries present
+[2027-01-01 17:51:48] INFO: Recorded 47 countries after PAHO negative value handling
+[2027-01-01 17:51:48] WARNING: missing value where TRUE/FALSE needed
+[2027-01-01 17:51:48] WARNING: missing value where TRUE/FALSE needed
+[2027-01-01 17:51:48] INFO: Combined country-month rows across sources: 15216
+[2027-01-01 17:51:48] INFO: Country names normalized to canonical names per iso3 (before completeness expansion)
+[2027-01-01 17:51:48] INFO: Years present in data after filtering (Year > 2025): 2026
+[2027-01-01 17:51:48] INFO: Current data rows after completeness expansion: 4656
+[2027-01-01 17:51:48] INFO: Step Step_4_Current_Data: 194 countries present
+[2027-01-01 17:51:48] INFO: All 194 countries have current year (2027) included
+[2027-01-01 17:51:48] INFO: Step 5: Nowcast missing recent months
+[2027-01-01 17:51:48] INFO: Running 03_proportion_nowcast.
+[2027-01-01 17:51:48] INFO: Countries in seasonal baseline: 97
+[2027-01-01 17:51:48] INFO: Countries in current data: 194
+[2027-01-01 17:51:48] INFO: Countries in both: 89
+[2027-01-01 17:51:48] INFO: Countries only in seasonal: 8
+[2027-01-01 17:51:48] INFO: Countries only in current: 105
+[2027-01-01 17:51:49] INFO: Merged historic and current data rows: 4752
+[2027-01-01 17:51:49] INFO: Unique countries after merge: 202
+[2027-01-01 17:51:49] INFO: Nowcasting completed; estimated rows: 160
+[2027-01-01 17:51:49] INFO: Completed 03_proportion_nowcast.
+[2027-01-01 17:51:49] INFO: Step Step_5_Merge_and_Nowcast: 97 countries present
+[2027-01-01 17:51:49] INFO: Excluded 105 countries without seasonal averages from final output
+[2027-01-01 17:51:49] INFO: Excluded countries: AGO, AIA, ALB, AND, ARM, AUT, AZE, BDI, BEL, BEN, BGR, BIH, BLR, BMU, BWA, CAF, CAN, CHE, CMR, COD, COG, COM, CPV, CYP, CZE, DEU, DJI, DNK, ESP, EST, FIN, FRA, GAB, GBR, GEO, GHA, GIN, GMB, GNB, GNQ, GRC, GUM, HRV, HUN, IRL, IRN, ISL, ISR, ITA, KAZ, KGZ, LBR, LIE, LSO, LTU, LUX, LVA, MCO, MDA, MDG, MKD, MLI, MLT, MNE, MNP, MOZ, MSR, MUS, MWI, NAM, NER, NGA, NIU, NLD, NOR, NRU, PCN, POL, PRT, ROU, RUS, RWA, SLE, SMR, SRB, SSD, STP, SVK, SVN, SWE, SWZ, TCD, TGO, TJK, TKL, TKM, TUR, UGA, UKR, UZB, VAT, VIR, ZAF, ZMB, ZWE
+[2027-01-01 17:51:49] INFO: Excluded 13 countries with no observed/estimated current-season data: BES, BRN, CUW, DMA, HTI, IDN, NIC, OMN, PHL, SAU, SXM, TWN, YEM
+[2027-01-01 17:51:49] INFO: Step 6: post processing
+[2027-01-01 17:51:49] INFO: Step Step_6_Final: 84 countries present
+[2027-01-01 17:51:50] INFO: Saving outputs to Output/2027_01_01
+[2027-01-01 17:51:50] INFO: Saved backfill output: Output/2027_01_01/DENV_cases_backfill_output.csv
+[2027-01-01 17:51:50] INFO: Saved nowcast output: Output/2027_01_01/DENV_cases_nowcast_output.csv
+[2027-01-01 17:51:50] INFO: Saved average season output: Output/2027_01_01/DENV_average_season.csv
+[2027-01-01 17:51:50] INFO: Saved season-monthly proportions: Output/2027_01_01/full_data_season_monthly_proportions.csv
+[2027-01-01 17:51:50] INFO: Country tracking exported to: Output/2027_01_01/country_tracking.csv
+[2027-01-01 17:51:50] INFO: Summary statistics exported to: Output/2027_01_01/country_tracking_summary.csv
